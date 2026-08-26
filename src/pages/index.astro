@@ -2,8 +2,8 @@
 import '../styles/global.css';
 import { getCollection, render } from 'astro:content';
 
-const siteTitle = "Brian | Ingeniero Backend & Arquitecto de Software";
-const siteDescription = "Portafolio profesional de ingeniería backend: diseño de APIs RESTful, arquitectura de sistemas escalables, procesamiento de datos y administración de infraestructura.";
+const siteTitle = "Brian Daniel Zetina Arias | Ingeniero Backend & Desarrollo de Software";
+const siteDescription = "Portafolio profesional de Brian Daniel Zetina Arias. Ingeniero en Desarrollo y Gestión de Software especializado en Backend, APIs RESTful con Python, FastAPI y SQLite. Ubicado en Playa del Carmen, Quintana Roo, México.";
 const siteUrl = Astro.site ?? "https://brian-backend.dev";
 const canonicalURL = new URL(Astro.url.pathname, siteUrl).href;
 const socialImageURL = new URL("/og-image.png", siteUrl).href;
@@ -21,7 +21,7 @@ proyectos.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
     <title>{siteTitle}</title>
     <meta name="title" content={siteTitle} />
     <meta name="description" content={siteDescription} />
-    <meta name="author" content="Brian" />
+    <meta name="author" content="Brian Daniel Zetina Arias" />
     <meta name="robots" content="index, follow" />
     <meta name="generator" content={Astro.generator} />
     <meta name="theme-color" content="#020617" />
@@ -37,9 +37,9 @@ proyectos.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
     <meta property="og:title" content={siteTitle} />
     <meta property="og:description" content={siteDescription} />
     <meta property="og:image" content={socialImageURL} />
-    <meta property="og:image:alt" content="Vista previa del portafolio técnico de Brian - Ingeniero Backend" />
-    <meta property="og:locale" content="es_ES" />
-    <meta property="og:site_name" content="Brian Portfolio" />
+    <meta property="og:image:alt" content="Portafolio técnico de Brian Daniel Zetina Arias - Ingeniero Backend" />
+    <meta property="og:locale" content="es_MX" />
+    <meta property="og:site_name" content="Brian Zetina Portfolio" />
 
     <!-- Twitter Cards -->
     <meta property="twitter:card" content="summary_large_image" />
@@ -54,13 +54,13 @@ proyectos.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
     <header class="sticky top-0 z-50 w-full border-b border-slate-800/80 bg-slate-950/85 backdrop-blur-md">
       <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
         <a href="#" class="font-mono font-bold text-slate-100 hover:text-blue-400 transition-colors flex items-center gap-2 text-sm md:text-base">
-          <span class="text-blue-500 font-extrabold">&gt;</span> brian.dev<span class="text-blue-400">()</span>
+          <span class="text-blue-500 font-extrabold">&gt;</span> brian.zetina<span class="text-blue-400">()</span>
         </a>
         <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-400">
           <a href="#sobre-mi" class="hover:text-slate-100 transition-colors">Sobre mí</a>
           <a href="#habilidades" class="hover:text-slate-100 transition-colors">Habilidades</a>
           <a href="#proyectos" class="hover:text-slate-100 transition-colors">Proyectos</a>
-          <a href="#experiencia" class="hover:text-slate-100 transition-colors">Experiencia</a>
+          <a href="#experiencia" class="hover:text-slate-100 transition-colors">Trayectoria</a>
           <a href="#contacto" class="hover:text-slate-100 transition-colors">Contacto</a>
         </nav>
         <a 
@@ -80,23 +80,23 @@ proyectos.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
           <div class="flex-1 text-center md:text-left">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-emerald-950/60 text-emerald-400 border border-emerald-800/60 mb-6">
               <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-              Disponible para nuevos retos &amp; proyectos backend
+              Playa del Carmen, MX · Disponible para oportunidades Backend
             </div>
-            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-100 tracking-tight leading-tight mb-4">
-              Hola, soy <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-300 to-slate-200">Brian</span>
+            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-slate-100 tracking-tight leading-tight mb-4">
+              Hola, soy <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-300 to-slate-200">Brian Daniel Zetina Arias</span>
             </h1>
-            <p class="text-xl sm:text-2xl font-semibold text-slate-300 mb-6">
-              Ingeniero Backend &amp; Arquitecto de Software
+            <p class="text-lg sm:text-2xl font-semibold text-slate-300 mb-6">
+              Ingeniero en Desarrollo de Software &amp; Desarrollador Backend
             </p>
             <p class="text-slate-400 text-base sm:text-lg max-w-2xl leading-relaxed mb-8">
-              Especializado en diseñar APIs de alto rendimiento, arquitectura de microservicios, modelado relacional y despliegues estables en entornos Linux. Transformo requerimientos complejos de lógica y datos en sistemas eficientes, seguros y escalables.
+              Especializado en la creación de APIs RESTful de alto desempeño con <strong class="text-slate-200 font-medium">Python y FastAPI</strong>, normalización y persistencia de bases de datos en <strong class="text-slate-200 font-medium">SQLite</strong>, estructuración de datos y optimización de algoritmos. Formado en la <strong class="text-slate-200 font-medium">Universidad Tecnológica de la Riviera Maya (UTRM)</strong>.
             </p>
             <div class="flex flex-wrap items-center justify-center md:justify-start gap-4">
               <a 
                 href="#proyectos" 
                 class="px-6 py-3 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm transition-all shadow-lg shadow-blue-500/20"
               >
-                Explorar Proyectos
+                Ver Proyectos
               </a>
               <a 
                 href="#contacto" 
@@ -114,7 +114,7 @@ proyectos.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
                 <svg class="w-16 h-16 text-slate-600 mb-1" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
                 </svg>
-                <span class="text-[10px] font-mono text-slate-500">Foto de perfil</span>
+                <span class="text-[10px] font-mono text-slate-500">Brian Zetina</span>
               </div>
             </div>
           </div>
@@ -124,41 +124,45 @@ proyectos.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
       <!-- 2. Sección Sobre Mí (#sobre-mi) -->
       <section id="sobre-mi" class="py-24 border-b border-slate-800/80 scroll-mt-16">
         <div class="max-w-4xl">
-          <h2 class="text-xs font-mono font-semibold text-blue-400 uppercase tracking-widest mb-2">01. Perfil Técnico</h2>
+          <h2 class="text-xs font-mono font-semibold text-blue-400 uppercase tracking-widest mb-2">01. Perfil Profesional</h2>
           <h3 class="text-3xl sm:text-4xl font-bold text-slate-100 tracking-tight mb-8">Sobre mí</h3>
           
           <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-slate-300 text-base leading-relaxed">
             <div class="space-y-4">
               <p>
-                Como ingeniero backend, mi foco central radica en construir la infraestructura y lógica sobre la que operan productos confiables: lógica de negocio limpia, desacoplada, con consistencia transaccional y optimización de recursos.
+                Soy un ingeniero en software de 23 años radicado en <strong class="text-slate-100 font-semibold">Playa del Carmen, Quintana Roo, México</strong>, con sólida vocación hacia la lógica de servidores, modelado relacional y la construcción de APIs robustas.
               </p>
               <p>
-                Diseño e implemento servicios con <strong class="text-slate-100 font-semibold">Python (FastAPI)</strong> y <strong class="text-slate-100 font-semibold">Java</strong>, asegurando endpoints tipados, documentación OpenAPI automática y pipelines de validación robustos.
+                Cuento con el título de <strong class="text-slate-100 font-semibold">Técnico Superior Universitario (TSU) en Desarrollo de Software Multiplataforma</strong> y actualmente finalizo la <strong class="text-slate-100 font-semibold">Ingeniería en Desarrollo y Gestión de Software</strong> en la Universidad Tecnológica de la Riviera Maya (UTRM), habiendo culminado satisfactoriamente mis prácticas profesionales.
               </p>
             </div>
             <div class="space-y-4">
               <p>
-                En persistencia de datos trabajo con <strong class="text-slate-100 font-semibold">PostgreSQL</strong> y <strong class="text-slate-100 font-semibold">SQLite</strong>, aplicando principios de normalización, indexación estratégica y consultas eficientes.
+                Mi especialidad técnica se centra en el ecosistema <strong class="text-slate-100 font-semibold">Python</strong> y el framework <strong class="text-slate-100 font-semibold">FastAPI</strong>, implementando arquitecturas RESTful claras, seguras y de fácil integración con bases de datos como <strong class="text-slate-100 font-semibold">SQLite</strong>.
               </p>
               <p>
-                Además, administro entornos de servidor en <strong class="text-slate-100 font-semibold">Linux</strong>, optimización de parámetros JVM, despliegue con contenedores y automatización de procesos.
+                Cuento con dominio del <strong class="text-slate-100 font-semibold">Español (Nativo)</strong> y nivel <strong class="text-slate-100 font-semibold">Inglés Intermedio</strong> con práctica activa continua en lectura técnica, gramática y pronunciación.
               </p>
             </div>
           </div>
 
           <!-- Métricas del Dashboard -->
-          <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 mt-10">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-10">
             <div class="p-4 rounded-xl bg-slate-900/50 border border-slate-800">
-              <span class="block text-2xl font-bold text-slate-100 font-mono">100% SSG</span>
-              <span class="text-xs text-slate-400 font-mono">Sin JS en cliente</span>
+              <span class="block text-2xl font-bold text-slate-100 font-mono">UTRM</span>
+              <span class="text-xs text-slate-400 font-mono">TSU &amp; Ingeniería</span>
             </div>
             <div class="p-4 rounded-xl bg-slate-900/50 border border-slate-800">
-              <span class="block text-2xl font-bold text-slate-100 font-mono">REST &amp; SQL</span>
-              <span class="text-xs text-slate-400 font-mono">Arquitectura &amp; Datos</span>
+              <span class="block text-2xl font-bold text-slate-100 font-mono">FastAPI</span>
+              <span class="text-xs text-slate-400 font-mono">Python Backend</span>
             </div>
-            <div class="p-4 rounded-xl bg-slate-900/50 border border-slate-800 col-span-2 sm:col-span-1">
-              <span class="block text-2xl font-bold text-slate-100 font-mono">Linux &amp; DevOps</span>
-              <span class="text-xs text-slate-400 font-mono">Despliegue &amp; Servidores</span>
+            <div class="p-4 rounded-xl bg-slate-900/50 border border-slate-800">
+              <span class="block text-2xl font-bold text-slate-100 font-mono">SQLite</span>
+              <span class="text-xs text-slate-400 font-mono">Modelado &amp; SQL</span>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-900/50 border border-slate-800">
+              <span class="block text-2xl font-bold text-slate-100 font-mono">ES / EN</span>
+              <span class="text-xs text-slate-400 font-mono">Nativo / Intermedio</span>
             </div>
           </div>
         </div>
@@ -167,7 +171,7 @@ proyectos.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
       <!-- 3. Sección Habilidades (#habilidades) -->
       <section id="habilidades" class="py-24 border-b border-slate-800/80 scroll-mt-16">
         <div>
-          <h2 class="text-xs font-mono font-semibold text-blue-400 uppercase tracking-widest mb-2">02. Stack &amp; Tecnologías</h2>
+          <h2 class="text-xs font-mono font-semibold text-blue-400 uppercase tracking-widest mb-2">02. Competencias Clave</h2>
           <h3 class="text-3xl sm:text-4xl font-bold text-slate-100 tracking-tight mb-8">Habilidades Técnicas</h3>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -179,15 +183,15 @@ proyectos.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
                   </svg>
                 </div>
-                <h4 class="text-lg font-bold text-slate-200">Backend &amp; APIs</h4>
+                <h4 class="text-lg font-bold text-slate-200">Backend &amp; Lógica</h4>
               </div>
               <div class="flex flex-wrap gap-2">
                 <span class="px-3 py-1 rounded-md text-xs font-mono font-medium bg-slate-800/80 text-slate-300 border border-slate-700/60">Python</span>
                 <span class="px-3 py-1 rounded-md text-xs font-mono font-medium bg-slate-800/80 text-slate-300 border border-slate-700/60">FastAPI</span>
-                <span class="px-3 py-1 rounded-md text-xs font-mono font-medium bg-slate-800/80 text-slate-300 border border-slate-700/60">Java</span>
-                <span class="px-3 py-1 rounded-md text-xs font-mono font-medium bg-slate-800/80 text-slate-300 border border-slate-700/60">RESTful APIs</span>
-                <span class="px-3 py-1 rounded-md text-xs font-mono font-medium bg-slate-800/80 text-slate-300 border border-slate-700/60">Pydantic</span>
-                <span class="px-3 py-1 rounded-md text-xs font-mono font-medium bg-slate-800/80 text-slate-300 border border-slate-700/60">Node.js</span>
+                <span class="px-3 py-1 rounded-md text-xs font-mono font-medium bg-slate-800/80 text-slate-300 border border-slate-700/60">APIs RESTful</span>
+                <span class="px-3 py-1 rounded-md text-xs font-mono font-medium bg-slate-800/80 text-slate-300 border border-slate-700/60">Estructuras de Datos</span>
+                <span class="px-3 py-1 rounded-md text-xs font-mono font-medium bg-slate-800/80 text-slate-300 border border-slate-700/60">Lógica de Algoritmos</span>
+                <span class="px-3 py-1 rounded-md text-xs font-mono font-medium bg-slate-800/80 text-slate-300 border border-slate-700/60">Generación PDF</span>
               </div>
             </div>
 
@@ -202,32 +206,30 @@ proyectos.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
                 <h4 class="text-lg font-bold text-slate-200">Datos &amp; SQL</h4>
               </div>
               <div class="flex flex-wrap gap-2">
-                <span class="px-3 py-1 rounded-md text-xs font-mono font-medium bg-slate-800/80 text-slate-300 border border-slate-700/60">PostgreSQL</span>
                 <span class="px-3 py-1 rounded-md text-xs font-mono font-medium bg-slate-800/80 text-slate-300 border border-slate-700/60">SQLite</span>
+                <span class="px-3 py-1 rounded-md text-xs font-mono font-medium bg-slate-800/80 text-slate-300 border border-slate-700/60">Normalización BD</span>
                 <span class="px-3 py-1 rounded-md text-xs font-mono font-medium bg-slate-800/80 text-slate-300 border border-slate-700/60">SQL Relacional</span>
-                <span class="px-3 py-1 rounded-md text-xs font-mono font-medium bg-slate-800/80 text-slate-300 border border-slate-700/60">Normalización</span>
-                <span class="px-3 py-1 rounded-md text-xs font-mono font-medium bg-slate-800/80 text-slate-300 border border-slate-700/60">SQLAlchemy</span>
-                <span class="px-3 py-1 rounded-md text-xs font-mono font-medium bg-slate-800/80 text-slate-300 border border-slate-700/60">Redis</span>
+                <span class="px-3 py-1 rounded-md text-xs font-mono font-medium bg-slate-800/80 text-slate-300 border border-slate-700/60">Modelado de Datos</span>
+                <span class="px-3 py-1 rounded-md text-xs font-mono font-medium bg-slate-800/80 text-slate-300 border border-slate-700/60">Procesamiento Demográfico</span>
               </div>
             </div>
 
-            <!-- Infraestructura & DevOps -->
+            <!-- Metodologías, Idiomas & Herramientas -->
             <div class="p-6 rounded-xl bg-slate-900/40 border border-slate-800/80 hover:border-slate-700 transition-colors">
               <div class="flex items-center gap-3 mb-4">
                 <div class="p-2 rounded-lg bg-indigo-950/50 border border-indigo-900/40 text-indigo-400">
                   <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                   </svg>
                 </div>
-                <h4 class="text-lg font-bold text-slate-200">DevOps &amp; Sistemas</h4>
+                <h4 class="text-lg font-bold text-slate-200">Gestión &amp; Comunicación</h4>
               </div>
               <div class="flex flex-wrap gap-2">
-                <span class="px-3 py-1 rounded-md text-xs font-mono font-medium bg-slate-800/80 text-slate-300 border border-slate-700/60">Linux / Bash</span>
-                <span class="px-3 py-1 rounded-md text-xs font-mono font-medium bg-slate-800/80 text-slate-300 border border-slate-700/60">Docker</span>
                 <span class="px-3 py-1 rounded-md text-xs font-mono font-medium bg-slate-800/80 text-slate-300 border border-slate-700/60">Git &amp; GitHub</span>
-                <span class="px-3 py-1 rounded-md text-xs font-mono font-medium bg-slate-800/80 text-slate-300 border border-slate-700/60">CI/CD Pipelines</span>
-                <span class="px-3 py-1 rounded-md text-xs font-mono font-medium bg-slate-800/80 text-slate-300 border border-slate-700/60">Sysadmin</span>
-                <span class="px-3 py-1 rounded-md text-xs font-mono font-medium bg-slate-800/80 text-slate-300 border border-slate-700/60">Nginx</span>
+                <span class="px-3 py-1 rounded-md text-xs font-mono font-medium bg-slate-800/80 text-slate-300 border border-slate-700/60">Modelo Canvas</span>
+                <span class="px-3 py-1 rounded-md text-xs font-mono font-medium bg-slate-800/80 text-slate-300 border border-slate-700/60">Documentación Técnica</span>
+                <span class="px-3 py-1 rounded-md text-xs font-mono font-medium bg-slate-800/80 text-slate-300 border border-slate-700/60">Español (Nativo)</span>
+                <span class="px-3 py-1 rounded-md text-xs font-mono font-medium bg-slate-800/80 text-slate-300 border border-slate-700/60">Inglés (Intermedio B1)</span>
               </div>
             </div>
           </div>
@@ -320,53 +322,66 @@ proyectos.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
           <h3 class="text-3xl sm:text-4xl font-bold text-slate-100 tracking-tight mb-12">Experiencia &amp; Formación</h3>
 
           <div class="relative border-l border-slate-800 ml-3 md:ml-6 space-y-12">
-            <!-- Timeline Item 1 -->
+            <!-- Timeline Item 1: Prácticas Profesionales -->
             <div class="relative pl-8 md:pl-10">
               <div class="absolute -left-1.5 top-1.5 w-3 h-3 rounded-full bg-blue-500 ring-4 ring-slate-950"></div>
               <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 mb-2">
-                <h4 class="text-xl font-bold text-slate-100">Desarrollador Backend &amp; Arquitectura de APIs</h4>
-                <time class="text-xs font-mono text-blue-400 bg-blue-950/40 border border-blue-900/50 px-2.5 py-0.5 rounded">2024 — Presente</time>
+                <h4 class="text-xl font-bold text-slate-100">Desarrollador Backend (Prácticas Profesionales)</h4>
+                <time class="text-xs font-mono text-blue-400 bg-blue-950/40 border border-blue-900/50 px-2.5 py-0.5 rounded">Mayo 2026 — Julio 2026</time>
               </div>
-              <p class="text-sm font-semibold text-slate-400 mb-3">Proyectos de Software &amp; Servicios Cloud</p>
+              <p class="text-sm font-semibold text-slate-400 mb-3">Instituto de la Juventud del Municipio de Solidaridad</p>
               <p class="text-slate-300 text-sm leading-relaxed mb-3">
-                Diseño, implementación y pruebas de servicios RESTful con Python (FastAPI) y SQLite/PostgreSQL. Automatización de reportes analíticos y normalización de esquemas relacionales para optimizar tiempos de consulta.
+                Desarrollo e implementación integral del backend mediante una API RESTful con <strong class="text-slate-200">Python</strong>, <strong class="text-slate-200">FastAPI</strong> y <strong class="text-slate-200">SQLite</strong>. El proyecto comprendió la normalización de la base de datos, estructuración del procesamiento de datos demográficos y la automatización en la generación y entrega de reportes en formato PDF.
               </p>
               <div class="flex flex-wrap gap-2">
-                <span class="text-xs font-mono text-slate-400 bg-slate-900 border border-slate-800 px-2.5 py-0.5 rounded">FastAPI</span>
                 <span class="text-xs font-mono text-slate-400 bg-slate-900 border border-slate-800 px-2.5 py-0.5 rounded">Python</span>
-                <span class="text-xs font-mono text-slate-400 bg-slate-900 border border-slate-800 px-2.5 py-0.5 rounded">REST APIs</span>
+                <span class="text-xs font-mono text-slate-400 bg-slate-900 border border-slate-800 px-2.5 py-0.5 rounded">FastAPI</span>
                 <span class="text-xs font-mono text-slate-400 bg-slate-900 border border-slate-800 px-2.5 py-0.5 rounded">SQLite</span>
+                <span class="text-xs font-mono text-slate-400 bg-slate-900 border border-slate-800 px-2.5 py-0.5 rounded">Reportes PDF</span>
               </div>
             </div>
 
-            <!-- Timeline Item 2 -->
+            <!-- Timeline Item 2: ByMe FixIt -->
             <div class="relative pl-8 md:pl-10">
               <div class="absolute -left-1.5 top-1.5 w-3 h-3 rounded-full bg-slate-700 ring-4 ring-slate-950"></div>
               <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 mb-2">
-                <h4 class="text-xl font-bold text-slate-100">Administrador de Servidores &amp; Infraestructura</h4>
-                <time class="text-xs font-mono text-slate-400 bg-slate-900 border border-slate-800 px-2.5 py-0.5 rounded">2023 — 2024</time>
+                <h4 class="text-xl font-bold text-slate-100">Diseño &amp; Documentación de Plataforma Web</h4>
+                <time class="text-xs font-mono text-slate-400 bg-slate-900 border border-slate-800 px-2.5 py-0.5 rounded">Febrero 2026</time>
               </div>
-              <p class="text-sm font-semibold text-slate-400 mb-3">Gravel Host / Servidores Dedicados</p>
+              <p class="text-sm font-semibold text-slate-400 mb-3">Proyecto "ByMe FixIt" (Gestión de Incidentes)</p>
               <p class="text-slate-300 text-sm leading-relaxed mb-3">
-                Configuración y mantenimiento de entornos Linux para aplicaciones Java de alta concurrencia. Optimización de parámetros de ejecución de la JVM para garantizar estabilidad de memoria y continuidad del servicio.
+                Participación en el diseño técnico y estructuración del sistema para la gestión de incidentes de mantenimiento. Colaboración activa en la definición del modelo de negocio (Canvas), especificación de requerimientos técnicos, diseño de material visual y estructuración de la presentación ejecutiva.
               </p>
               <div class="flex flex-wrap gap-2">
-                <span class="text-xs font-mono text-slate-400 bg-slate-900 border border-slate-800 px-2.5 py-0.5 rounded">Linux</span>
-                <span class="text-xs font-mono text-slate-400 bg-slate-900 border border-slate-800 px-2.5 py-0.5 rounded">Java JVM</span>
-                <span class="text-xs font-mono text-slate-400 bg-slate-900 border border-slate-800 px-2.5 py-0.5 rounded">Sysadmin</span>
+                <span class="text-xs font-mono text-slate-400 bg-slate-900 border border-slate-800 px-2.5 py-0.5 rounded">Modelo Canvas</span>
+                <span class="text-xs font-mono text-slate-400 bg-slate-900 border border-slate-800 px-2.5 py-0.5 rounded">Documentación</span>
+                <span class="text-xs font-mono text-slate-400 bg-slate-900 border border-slate-800 px-2.5 py-0.5 rounded">Gestión Web</span>
               </div>
             </div>
 
-            <!-- Timeline Item 3 -->
+            <!-- Timeline Item 3: Educación UTRM - Ingeniería -->
             <div class="relative pl-8 md:pl-10">
               <div class="absolute -left-1.5 top-1.5 w-3 h-3 rounded-full bg-slate-700 ring-4 ring-slate-950"></div>
               <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 mb-2">
-                <h4 class="text-xl font-bold text-slate-100">Formación en Ingeniería de Software &amp; Sistemas</h4>
-                <time class="text-xs font-mono text-slate-400 bg-slate-900 border border-slate-800 px-2.5 py-0.5 rounded">Especialización Continua</time>
+                <h4 class="text-xl font-bold text-slate-100">Ingeniería en Desarrollo y Gestión de Software</h4>
+                <time class="text-xs font-mono text-slate-400 bg-slate-900 border border-slate-800 px-2.5 py-0.5 rounded">Último Cuatrimestre</time>
               </div>
-              <p class="text-sm font-semibold text-slate-400 mb-3">Arquitectura Backend, Algoritmos y Bases de Datos</p>
+              <p class="text-sm font-semibold text-slate-400 mb-3">Universidad Tecnológica de la Riviera Maya (UTRM)</p>
               <p class="text-slate-300 text-sm leading-relaxed">
-                Estudio riguroso en estructuras de datos, diseño de sistemas escalables, protocolos de comunicación HTTP/TCP y prácticas de código limpio orientado a microservicios.
+                Formación avanzada en gestión de proyectos de software, arquitecturas distribuidas, seguridad, buenas prácticas de desarrollo y culminación exitosa del periodo de estadías/prácticas profesionales.
+              </p>
+            </div>
+
+            <!-- Timeline Item 4: Educación UTRM - TSU -->
+            <div class="relative pl-8 md:pl-10">
+              <div class="absolute -left-1.5 top-1.5 w-3 h-3 rounded-full bg-slate-700 ring-4 ring-slate-950"></div>
+              <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 mb-2">
+                <h4 class="text-xl font-bold text-slate-100">T.S.U. en Desarrollo de Software Multiplataforma</h4>
+                <time class="text-xs font-mono text-slate-400 bg-slate-900 border border-slate-800 px-2.5 py-0.5 rounded">Graduado</time>
+              </div>
+              <p class="text-sm font-semibold text-slate-400 mb-3">Universidad Tecnológica de la Riviera Maya (UTRM)</p>
+              <p class="text-slate-300 text-sm leading-relaxed">
+                Bases de ingeniería de software: programación estructurada y orientada a objetos, diseño y normalización de bases de datos relacionales, estructuras de datos y protocolos web.
               </p>
             </div>
           </div>
@@ -379,12 +394,12 @@ proyectos.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
           <h2 class="text-xs font-mono font-semibold text-blue-400 uppercase tracking-widest mb-2">05. Comunicación</h2>
           <h3 class="text-3xl sm:text-4xl font-bold text-slate-100 tracking-tight mb-4">Iniciemos una conversación</h3>
           <p class="text-slate-400 text-base leading-relaxed mb-10 max-w-2xl">
-            ¿Tienes una propuesta, un desafío backend o buscas colaborar en un proyecto? Completa el formulario o contáctame a través de mis canales directos.
+            ¿Tienes una propuesta laboral, un proyecto backend o deseas ponerte en contacto conmigo? Envíame un mensaje o comunícate directamente por mis canales oficiales.
           </p>
 
           <div class="grid grid-cols-1 md:grid-cols-5 gap-10">
             <!-- Formulario Minimalista Estático -->
-            <form class="md:col-span-3 space-y-4" action="mailto:contacto@brian-backend.dev" method="POST" enctype="text/plain">
+            <form class="md:col-span-3 space-y-4" action="mailto:brianzetina07@gmail.com" method="POST" enctype="text/plain">
               <div>
                 <label for="name" class="block text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">Nombre</label>
                 <input 
@@ -414,7 +429,7 @@ proyectos.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
                   name="message" 
                   rows="4" 
                   required 
-                  placeholder="Detalles sobre tu proyecto o consulta técnica..."
+                  placeholder="Describe tu propuesta o proyecto..."
                   class="w-full px-4 py-3 rounded-lg bg-slate-900/80 border border-slate-800 text-slate-200 placeholder-slate-500 focus:outline-none focus:border-blue-500 text-sm transition-colors resize-none"
                 ></textarea>
               </div>
@@ -432,17 +447,17 @@ proyectos.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
                 <h4 class="text-sm font-mono font-semibold uppercase tracking-wider text-slate-300">Canales Directos</h4>
                 
                 <a 
-                  href="mailto:contacto@brian-backend.dev" 
+                  href="mailto:brianzetina07@gmail.com" 
                   class="flex items-center gap-3 p-3.5 rounded-lg bg-slate-900/60 border border-slate-800 hover:border-slate-700 text-slate-300 hover:text-white transition-colors group"
                 >
                   <svg class="w-5 h-5 text-blue-400 group-hover:scale-110 transition-transform shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                   </svg>
-                  <span class="text-xs font-mono truncate">contacto@brian_zetina@outlook.com</span>
+                  <span class="text-xs font-mono truncate">brianzetina07@gmail.com</span>
                 </a>
 
                 <a 
-                  href="https://github.com" 
+                  href="https://github.com/Brian-Dza" 
                   target="_blank" 
                   rel="noopener noreferrer" 
                   class="flex items-center gap-3 p-3.5 rounded-lg bg-slate-900/60 border border-slate-800 hover:border-slate-700 text-slate-300 hover:text-white transition-colors group"
@@ -450,20 +465,13 @@ proyectos.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
                   <svg class="w-5 h-5 text-slate-400 group-hover:text-white group-hover:scale-110 transition-transform shrink-0" fill="currentColor" viewBox="0 0 24 24">
                     <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" />
                   </svg>
-                  <span class="text-xs font-mono">github.com/Brian</span>
+                  <span class="text-xs font-mono">github.com/Brian-Dza</span>
                 </a>
 
-                <a 
-                  href="https://linkedin.com" 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  class="flex items-center gap-3 p-3.5 rounded-lg bg-slate-900/60 border border-slate-800 hover:border-slate-700 text-slate-300 hover:text-white transition-colors group"
-                >
-                  <svg class="w-5 h-5 text-blue-400 group-hover:scale-110 transition-transform shrink-0" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.3a1.64 1.64 0 1 0 0 3.28 1.64 1.64 0 0 0 0-3.28z" />
-                  </svg>
-                  <span class="text-xs font-mono">linkedin.com/in/Brian</span>
-                </a>
+                <div class="p-3.5 rounded-lg bg-slate-900/40 border border-slate-800/80 text-xs font-mono text-slate-400 flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-blue-400"></span>
+                  Playa del Carmen, Quintana Roo, México
+                </div>
               </div>
             </div>
           </div>
@@ -472,10 +480,9 @@ proyectos.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 
       <!-- Footer Estático -->
       <footer class="py-12 border-t border-slate-900 text-center text-xs text-slate-500 font-mono">
-        <p>© {new Date().getFullYear()} Brian — Ingeniero Backend &amp; Arquitectura de Software. 100% SSG en Astro 5.</p>
+        <p>© {new Date().getFullYear()} Brian Daniel Zetina Arias — Ingeniero en Desarrollo y Gestión de Software (UTRM). 100% SSG en Astro 5.</p>
       </footer>
 
     </div>
   </body>
 </html>
-
