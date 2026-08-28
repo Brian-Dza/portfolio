@@ -600,7 +600,7 @@ proyectos.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
           <div class="grid grid-cols-1 md:grid-cols-5 gap-5">
             
             <!-- Formulario Minimalista -->
-            <form id="contact-form" class="md:col-span-3 space-y-3 p-5 sm:p-6 rounded-2xl bg-slate-900/50 border border-slate-800" action="mailto:brianzetina07@gmail.com" method="POST" enctype="text/plain">
+            <form id="contact-form" class="md:col-span-3 space-y-3 p-5 sm:p-6 rounded-2xl bg-slate-900/50 border border-slate-800" action="https://formspree.io/f/xjyvvpdq" method="POST">
               <div>
                 <label for="name" class="block text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-1.5">Nombre / Empresa</label>
                 <input 
@@ -835,6 +835,53 @@ proyectos.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
           showToast('✓ Comando cURL copiado al portapapeles');
         } catch (e) {
           showToast('Comando cURL listo');
+        }
+      });
+
+      // Formulario de Contacto (Envío AJAX)
+      const contactForm = document.getElementById('contact-form') as HTMLFormElement;
+      
+      contactForm?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        const actionUrl = contactForm.getAttribute('action');
+        
+        if (!actionUrl || actionUrl.includes('TU_ID_AQUI')) {
+           showToast('⚠️ Debes configurar tu ID de Formspree primero');
+           return;
+        }
+
+        const formData = new FormData(contactForm);
+        const submitBtn = contactForm.querySelector('button[type="submit"]');
+        const originalBtnText = submitBtn ? submitBtn.innerHTML : '';
+        
+        if (submitBtn) {
+           submitBtn.innerHTML = '<span>Enviando...</span><svg class="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>';
+           submitBtn.setAttribute('disabled', 'true');
+        }
+
+        try {
+          const response = await fetch(actionUrl, {
+            method: 'POST',
+            body: formData,
+            headers: {
+              'Accept': 'application/json'
+            }
+          });
+
+          if (response.ok) {
+            showToast('✓ ¡Mensaje enviado correctamente!');
+            contactForm.reset();
+          } else {
+            showToast('❌ Error al enviar el mensaje. Intenta de nuevo.');
+          }
+        } catch (error) {
+          showToast('❌ Error de conexión.');
+        } finally {
+          if (submitBtn) {
+             submitBtn.innerHTML = originalBtnText;
+             submitBtn.removeAttribute('disabled');
+          }
         }
       });
     </script>
