@@ -18,7 +18,7 @@ proyectos.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 <!doctype html>
 <html lang="en" class="scroll-smooth bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
   <head>
-    <script>
+    <script is:inline>
       if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
         document.documentElement.classList.add('dark');
       } else {
@@ -104,7 +104,7 @@ proyectos.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
             <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3">
               <a 
                 href="#proyectos" 
-                class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm transition-all shadow-md shadow-blue-500/20 hover:-translate-y-0.5 active:translate-y-0 flex items-center gap-1.5"
+                class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm transition-all shadow-md shadow-blue-500/20 hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-1.5 h-[44px]"
               >
                 <span>Explore Projects</span>
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -168,10 +168,10 @@ proyectos.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
               <div class="p-3.5 font-mono text-xs leading-relaxed overflow-x-auto min-h-[190px] bg-slate-50 dark:bg-slate-950/30">
                 <div id="tab-json" class="tab-content block">
                   <p class="text-slate-600 dark:text-slate-400">&#123;</p>
-                  <p class="pl-3.5 text-slate-600 dark:text-slate-400"><span class="text-blue-600 dark:text-blue-400">"name"</span>: <span class="text-amber-300">"Brian Daniel Zetina Arias"</span>,</p>
-                  <p class="pl-3.5 text-slate-600 dark:text-slate-400"><span class="text-blue-600 dark:text-blue-400">"role"</span>: <span class="text-amber-300">"Backend Software Engineer"</span>,</p>
-                  <p class="pl-3.5 text-slate-600 dark:text-slate-400"><span class="text-blue-600 dark:text-blue-400">"education"</span>: <span class="text-amber-300">"UTRM (Ingeniería &amp; TSU)"</span>,</p>
-                  <p class="pl-3.5 text-slate-600 dark:text-slate-400"><span class="text-blue-600 dark:text-blue-400">"location"</span>: <span class="text-amber-300">"Playa del Carmen, Quintana Roo, MX"</span>,</p>
+                  <p class="pl-3.5 text-slate-600 dark:text-slate-400"><span class="text-blue-600 dark:text-blue-400">"name"</span>: <span class="text-amber-600 dark:text-amber-300">"Brian Daniel Zetina Arias"</span>,</p>
+                  <p class="pl-3.5 text-slate-600 dark:text-slate-400"><span class="text-blue-600 dark:text-blue-400">"role"</span>: <span class="text-amber-600 dark:text-amber-300">"Backend Software Engineer"</span>,</p>
+                  <p class="pl-3.5 text-slate-600 dark:text-slate-400"><span class="text-blue-600 dark:text-blue-400">"education"</span>: <span class="text-amber-600 dark:text-amber-300">"UTRM (Ingeniería &amp; TSU)"</span>,</p>
+                  <p class="pl-3.5 text-slate-600 dark:text-slate-400"><span class="text-blue-600 dark:text-blue-400">"location"</span>: <span class="text-amber-600 dark:text-amber-300">"Playa del Carmen, Quintana Roo, MX"</span>,</p>
                   <p class="pl-3.5 text-slate-600 dark:text-slate-400"><span class="text-blue-600 dark:text-blue-400">"stack"</span>: [<span class="text-emerald-600 dark:text-emerald-400">"Python"</span>, <span class="text-emerald-600 dark:text-emerald-400">"FastAPI"</span>, <span class="text-emerald-600 dark:text-emerald-400">"SQLite"</span>],</p>
                   <p class="pl-3.5 text-slate-600 dark:text-slate-400"><span class="text-blue-600 dark:text-blue-400">"status"</span>: <span class="text-emerald-600 dark:text-emerald-400">"AVAILABLE"</span></p>
                   <p class="text-slate-600 dark:text-slate-400">&#125;</p>
@@ -179,11 +179,11 @@ proyectos.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 
                 <div id="tab-python" class="tab-content hidden">
                   <p class="text-purple-600 dark:text-purple-400">from <span class="text-slate-800 dark:text-slate-200">fastapi</span> import <span class="text-slate-800 dark:text-slate-200">FastAPI</span></p>
-                  <p class="text-slate-800 dark:text-slate-200">app = FastAPI(title=<span class="text-amber-300">"Brian Portfolio"</span>)</p>
+                  <p class="text-slate-800 dark:text-slate-200">app = FastAPI(title=<span class="text-amber-600 dark:text-amber-300">"Brian Portfolio"</span>)</p>
                   <br />
-                  <p class="text-blue-600 dark:text-blue-400">@app.get(<span class="text-amber-300">"/api/health"</span>)</p>
+                  <p class="text-blue-600 dark:text-blue-400">@app.get(<span class="text-amber-600 dark:text-amber-300">"/api/health"</span>)</p>
                   <p class="text-purple-600 dark:text-purple-400">def <span class="text-blue-700 dark:text-blue-300">health</span>():</p>
-                  <p class="pl-3.5 text-purple-600 dark:text-purple-400">return &#123;<span class="text-amber-300">"status"</span>: <span class="text-emerald-600 dark:text-emerald-400">"healthy"</span>, <span class="text-amber-300">"latency"</span>: <span class="text-amber-300">"10ms"</span>&#125;</p>
+                  <p class="pl-3.5 text-purple-600 dark:text-purple-400">return &#123;<span class="text-amber-600 dark:text-amber-300">"status"</span>: <span class="text-emerald-600 dark:text-emerald-400">"healthy"</span>, <span class="text-amber-600 dark:text-amber-300">"latency"</span>: <span class="text-amber-600 dark:text-amber-300">"10ms"</span>&#125;</p>
                 </div>
 
                 <div id="tab-db" class="tab-content hidden">
