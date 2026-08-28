@@ -13,7 +13,7 @@ proyectos.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 ---
 
 <!doctype html>
-<html lang="es" class="scroll-smooth bg-slate-950">
+<html lang="es" class="scroll-smooth bg-slate-950 text-slate-100">
   <head>
     <!-- Metadatos Básicos -->
     <meta charset="utf-8" />
@@ -48,202 +48,386 @@ proyectos.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
     <meta property="twitter:description" content={siteDescription} />
     <meta property="twitter:image" content={socialImageURL} />
   </head>
-  <body class="bg-slate-950 text-slate-300 font-sans antialiased selection:bg-blue-500/30 min-h-screen">
+  <body class="bg-slate-950 text-slate-300 font-sans antialiased selection:bg-blue-500/30 selection:text-white min-h-screen relative overflow-x-hidden">
     
-    <!-- Barra de Navegación Fija (Sticky Nav) -->
-    <header class="sticky top-0 z-50 w-full border-b border-slate-800/80 bg-slate-950/85 backdrop-blur-md">
-      <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-        <a href="#" class="font-mono font-bold text-slate-100 hover:text-blue-400 transition-colors flex items-center gap-2 text-sm md:text-base">
-          <span class="text-blue-500 font-extrabold">&gt;</span> brian.zetina<span class="text-blue-400">()</span>
-        </a>
-        <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-400">
-          <a href="#sobre-mi" class="hover:text-slate-100 transition-colors">Sobre mí</a>
-          <a href="#habilidades" class="hover:text-slate-100 transition-colors">Habilidades</a>
-          <a href="#proyectos" class="hover:text-slate-100 transition-colors">Proyectos</a>
-          <a href="#experiencia" class="hover:text-slate-100 transition-colors">Trayectoria</a>
-          <a href="#contacto" class="hover:text-slate-100 transition-colors">Contacto</a>
-        </nav>
-        <a 
-          href="#contacto" 
-          class="text-xs font-mono font-semibold px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-200 hover:border-slate-500 hover:text-white transition-colors"
-        >
-          Contáctame
-        </a>
-      </div>
-    </header>
+    <!-- Fondo Ambiental con Grid y Luces Radiales -->
+    <div class="fixed inset-0 pointer-events-none z-0">
+      <div class="absolute inset-0 bg-[linear-gradient(to_right,#1e293b12_1px,transparent_1px),linear-gradient(to_bottom,#1e293b12_1px,transparent_1px)] bg-[size:3.5rem_3.5rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]"></div>
+      <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[45rem] h-[25rem] bg-gradient-to-b from-blue-600/15 via-indigo-500/10 to-transparent blur-3xl rounded-full"></div>
+      <div class="absolute top-[40rem] -left-20 w-[30rem] h-[30rem] bg-emerald-600/10 blur-3xl rounded-full"></div>
+      <div class="absolute top-[80rem] -right-20 w-[30rem] h-[30rem] bg-blue-600/10 blur-3xl rounded-full"></div>
+    </div>
 
-    <div class="max-w-6xl mx-auto px-6">
+    <!-- Barra de Navegación Flotante con Glassmorphism -->
+    <div class="sticky top-4 z-50 w-full px-4 sm:px-6">
+      <header class="max-w-5xl mx-auto backdrop-blur-xl bg-slate-950/80 border border-slate-800/80 rounded-2xl px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between shadow-2xl shadow-black/50 transition-all">
+        <a href="#" class="font-mono font-bold text-slate-100 hover:text-blue-400 transition-colors flex items-center gap-2 text-sm sm:text-base group">
+          <span class="w-2.5 h-2.5 rounded-full bg-blue-500 group-hover:scale-125 transition-transform"></span>
+          <span class="text-slate-100 font-semibold">brian.zetina</span><span class="text-blue-400 font-mono">()</span>
+        </a>
+
+        <!-- Enlaces en Desktop -->
+        <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-400">
+          <a href="#sobre-mi" class="hover:text-slate-100 hover:scale-105 transition-all">Sobre mí</a>
+          <a href="#habilidades" class="hover:text-slate-100 hover:scale-105 transition-all">Habilidades</a>
+          <a href="#proyectos" class="hover:text-slate-100 hover:scale-105 transition-all">Proyectos</a>
+          <a href="#experiencia" class="hover:text-slate-100 hover:scale-105 transition-all">Trayectoria</a>
+          <a href="#contacto" class="hover:text-slate-100 hover:scale-105 transition-all">Contacto</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <button 
+            id="copy-email-nav"
+            class="hidden sm:inline-flex items-center gap-2 text-xs font-mono text-slate-400 bg-slate-900/90 hover:bg-slate-800 hover:text-slate-200 border border-slate-800 px-3 py-1.5 rounded-xl transition-all active:scale-95"
+            title="Copiar email al portapapeles"
+          >
+            <svg class="w-3.5 h-3.5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            <span class="nav-btn-text">Copiar Email</span>
+          </button>
+          
+          <a 
+            href="#contacto" 
+            class="text-xs font-mono font-semibold px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white shadow-lg shadow-blue-600/25 transition-all active:scale-95"
+          >
+            Contáctame
+          </a>
+        </div>
+      </header>
+    </div>
+
+    <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6">
       
-      <!-- 1. Hero Section -->
-      <section class="py-20 md:py-28 border-b border-slate-800/80">
-        <div class="flex flex-col-reverse md:flex-row items-center justify-between gap-10 md:gap-12">
-          <div class="flex-1 text-center md:text-left">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-emerald-950/60 text-emerald-400 border border-emerald-800/60 mb-6">
-              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-              Playa del Carmen, MX · Disponible para oportunidades Backend
+      <!-- 1. Hero Section Interactiva -->
+      <section class="pt-16 pb-20 md:pt-24 md:pb-28 border-b border-slate-800/80">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+          
+          <!-- Columna Izquierda: Información Principal -->
+          <div class="lg:col-span-7 text-center lg:text-left">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-medium bg-slate-900/80 text-slate-300 border border-slate-800 shadow-inner mb-6 backdrop-blur-sm">
+              <span class="relative flex h-2 w-2">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+              </span>
+              Playa del Carmen, MX · Disponible para proyectos Backend
             </div>
-            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-slate-100 tracking-tight leading-tight mb-4">
-              Hola, soy <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-300 to-slate-200">Brian Daniel Zetina Arias</span>
+
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-100 tracking-tight leading-[1.1] mb-5">
+              Hola, soy <br class="hidden sm:inline" />
+              <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-300 to-teal-300">
+                Brian Daniel Zetina Arias
+              </span>
             </h1>
-            <p class="text-lg sm:text-2xl font-semibold text-slate-300 mb-6">
+
+            <p class="text-lg sm:text-xl font-semibold text-slate-200 mb-4">
               Ingeniero en Desarrollo de Software &amp; Desarrollador Backend
             </p>
-            <p class="text-slate-400 text-base sm:text-lg max-w-2xl leading-relaxed mb-8">
-              Especializado en la creación de APIs RESTful de alto desempeño con <strong class="text-slate-200 font-medium">Python y FastAPI</strong>, normalización y persistencia de bases de datos en <strong class="text-slate-200 font-medium">SQLite</strong>, estructuración de datos y optimización de algoritmos. Formado en la <strong class="text-slate-200 font-medium">Universidad Tecnológica de la Riviera Maya (UTRM)</strong>.
+
+            <p class="text-slate-400 text-sm sm:text-base leading-relaxed mb-8 max-w-xl mx-auto lg:mx-0">
+              Especializado en la creación de APIs RESTful de alto rendimiento con <span class="text-slate-200 font-semibold">Python y FastAPI</span>, modelado relacional en <span class="text-slate-200 font-semibold">SQLite</span>, procesamiento de datos y arquitectura limpia. Egresado de la <span class="text-slate-200 font-semibold">Universidad Tecnológica de la Riviera Maya (UTRM)</span>.
             </p>
-            <div class="flex flex-wrap items-center justify-center md:justify-start gap-4">
+
+            <!-- Botones de Acción y cURL interactivo -->
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4">
               <a 
                 href="#proyectos" 
-                class="px-6 py-3 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm transition-all shadow-lg shadow-blue-500/20"
+                class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm transition-all shadow-lg shadow-blue-500/25 hover:shadow-blue-500/40 hover:-translate-y-0.5 active:translate-y-0 flex items-center gap-2"
               >
-                Ver Proyectos
+                <span>Explorar Proyectos</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
               </a>
               <a 
                 href="#contacto" 
-                class="px-6 py-3 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-semibold text-sm transition-all"
+                class="px-6 py-3 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 text-slate-200 font-semibold text-sm transition-all hover:-translate-y-0.5 active:translate-y-0"
               >
                 Contactar
               </a>
             </div>
-          </div>
-          
-          <!-- Espacio Circular para Foto de Perfil -->
-          <div class="shrink-0">
-            <div class="relative w-40 h-40 sm:w-48 sm:h-48 md:w-56 md:h-56 rounded-full p-1 bg-gradient-to-b from-blue-500/40 via-slate-800 to-slate-900 ring-1 ring-slate-700/60 shadow-2xl">
-              <div class="w-full h-full rounded-full bg-slate-900 border-2 border-slate-800 flex flex-col items-center justify-center overflow-hidden text-center p-4">
-                <svg class="w-16 h-16 text-slate-600 mb-1" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+
+            <!-- Interactivo: Widget de Terminal cURL -->
+            <div class="mt-8 flex items-center justify-center lg:justify-start">
+              <div 
+                id="curl-card"
+                class="group cursor-pointer inline-flex items-center gap-3 px-3.5 py-2 rounded-xl bg-slate-900/70 border border-slate-800 hover:border-slate-700 text-xs font-mono text-slate-400 hover:text-slate-200 transition-all shadow-sm"
+                title="Haz clic para copiar comando cURL"
+              >
+                <span class="text-emerald-400 font-bold">$</span>
+                <span>curl -X GET https://brian-backend.dev/api/profile</span>
+                <svg class="w-3.5 h-3.5 text-slate-500 group-hover:text-blue-400 transition-colors ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
                 </svg>
-                <span class="text-[10px] font-mono text-slate-500">Brian Zetina</span>
               </div>
             </div>
           </div>
+
+          <!-- Columna Derecha: Terminal / Inspector Backend Interactivo -->
+          <div class="lg:col-span-5 flex justify-center">
+            <div class="w-full max-w-md rounded-2xl bg-slate-900/90 border border-slate-800 shadow-2xl shadow-black/80 overflow-hidden backdrop-blur-md transition-all hover:border-slate-700">
+              
+              <!-- Barra superior de la ventana -->
+              <div class="px-4 py-3 bg-slate-950/80 border-b border-slate-800/80 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full bg-red-500/80"></span>
+                  <span class="w-3 h-3 rounded-full bg-yellow-500/80"></span>
+                  <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+                </div>
+                <div class="flex items-center gap-2 text-[11px] font-mono text-slate-400">
+                  <span class="text-blue-400">GET</span>
+                  <span>/api/v1/developer/brian</span>
+                </div>
+                <div class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-800/60">
+                  200 OK
+                </div>
+              </div>
+
+              <!-- Pestañas Interactivas -->
+              <div class="flex border-b border-slate-800 text-xs font-mono bg-slate-950/40">
+                <button class="tab-btn px-4 py-2 text-slate-200 border-b-2 border-blue-500 bg-slate-900/60 font-semibold" data-target="tab-json">
+                  profile.json
+                </button>
+                <button class="tab-btn px-4 py-2 text-slate-400 hover:text-slate-200 transition-colors" data-target="tab-python">
+                  server.py
+                </button>
+                <button class="tab-btn px-4 py-2 text-slate-400 hover:text-slate-200 transition-colors" data-target="tab-db">
+                  schema.sql
+                </button>
+              </div>
+
+              <!-- Contenido de las pestañas -->
+              <div class="p-4 font-mono text-xs leading-relaxed overflow-x-auto min-h-[210px] bg-slate-950/30">
+                <!-- Tab JSON -->
+                <div id="tab-json" class="tab-content block">
+                  <p class="text-slate-400">&#123;</p>
+                  <p class="pl-4 text-slate-400"><span class="text-blue-400">"name"</span>: <span class="text-amber-300">"Brian Daniel Zetina Arias"</span>,</p>
+                  <p class="pl-4 text-slate-400"><span class="text-blue-400">"role"</span>: <span class="text-amber-300">"Backend Software Engineer"</span>,</p>
+                  <p class="pl-4 text-slate-400"><span class="text-blue-400">"education"</span>: <span class="text-amber-300">"UTRM (Ingeniería &amp; TSU)"</span>,</p>
+                  <p class="pl-4 text-slate-400"><span class="text-blue-400">"location"</span>: <span class="text-amber-300">"Playa del Carmen, Quintana Roo, MX"</span>,</p>
+                  <p class="pl-4 text-slate-400"><span class="text-blue-400">"stack"</span>: [<span class="text-emerald-400">"Python"</span>, <span class="text-emerald-400">"FastAPI"</span>, <span class="text-emerald-400">"SQLite"</span>],</p>
+                  <p class="pl-4 text-slate-400"><span class="text-blue-400">"status"</span>: <span class="text-emerald-400">"READY_FOR_NEW_PROJECTS"</span></p>
+                  <p class="text-slate-400">&#125;</p>
+                </div>
+
+                <!-- Tab Python -->
+                <div id="tab-python" class="tab-content hidden">
+                  <p class="text-purple-400">from <span class="text-slate-200">fastapi</span> import <span class="text-slate-200">FastAPI</span></p>
+                  <p class="text-purple-400">from <span class="text-slate-200">pydantic</span> import <span class="text-slate-200">BaseModel</span></p>
+                  <br />
+                  <p class="text-slate-200">app = FastAPI(title=<span class="text-amber-300">"Brian Zetina Portfolio API"</span>)</p>
+                  <br />
+                  <p class="text-blue-400">@app.get(<span class="text-amber-300">"/api/health"</span>)</p>
+                  <p class="text-purple-400">def <span class="text-blue-300">health_check</span>():</p>
+                  <p class="pl-4 text-purple-400">return &#123;<span class="text-amber-300">"status"</span>: <span class="text-emerald-400">"healthy"</span>, <span class="text-amber-300">"latency"</span>: <span class="text-amber-300">"12ms"</span>&#125;</p>
+                </div>
+
+                <!-- Tab SQL -->
+                <div id="tab-db" class="tab-content hidden">
+                  <p class="text-purple-400">CREATE TABLE <span class="text-blue-300">proyectos</span> (</p>
+                  <p class="pl-4 text-slate-300">id <span class="text-blue-400">INTEGER PRIMARY KEY</span>,</p>
+                  <p class="pl-4 text-slate-300">titulo <span class="text-blue-400">TEXT NOT NULL</span>,</p>
+                  <p class="pl-4 text-slate-300">tecnologias <span class="text-blue-400">TEXT NOT NULL</span>,</p>
+                  <p class="pl-4 text-slate-300">fecha <span class="text-blue-400">DATE NOT NULL</span></p>
+                  <p class="text-purple-400">);</p>
+                </div>
+              </div>
+
+              <div class="px-4 py-2.5 bg-slate-950/60 border-t border-slate-800/80 flex items-center justify-between text-[11px] font-mono text-slate-500">
+                <span class="flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                  Latency: 12ms · SSG Ready
+                </span>
+                <span>UTF-8</span>
+              </div>
+
+            </div>
+          </div>
+
         </div>
       </section>
 
-      <!-- 2. Sección Sobre Mí (#sobre-mi) -->
-      <section id="sobre-mi" class="py-24 border-b border-slate-800/80 scroll-mt-16">
-        <div class="max-w-4xl">
-          <h2 class="text-xs font-mono font-semibold text-blue-400 uppercase tracking-widest mb-2">01. Perfil Profesional</h2>
+      <!-- 2. Sección Sobre Mí (#sobre-mi) con Bento-Grid -->
+      <section id="sobre-mi" class="py-20 md:py-24 border-b border-slate-800/80 scroll-mt-20">
+        <div>
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-blue-500 font-mono text-sm font-bold">01.</span>
+            <h2 class="text-xs font-mono font-semibold text-blue-400 uppercase tracking-widest">Perfil Profesional</h2>
+          </div>
           <h3 class="text-3xl sm:text-4xl font-bold text-slate-100 tracking-tight mb-8">Sobre mí</h3>
           
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-slate-300 text-base leading-relaxed">
-            <div class="space-y-4">
-              <p>
-                Soy un ingeniero en software de 23 años radicado en <strong class="text-slate-100 font-semibold">Playa del Carmen, Quintana Roo, México</strong>, con sólida vocación hacia la lógica de servidores, modelado relacional y la construcción de APIs robustas.
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            
+            <!-- Tarjeta 1: Resumen Principal -->
+            <div class="md:col-span-2 p-6 sm:p-8 rounded-2xl bg-slate-900/50 border border-slate-800 hover:border-slate-700 transition-all">
+              <div class="flex items-center gap-3 mb-4">
+                <div class="p-2.5 rounded-xl bg-blue-950/60 border border-blue-800/50 text-blue-400">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                  </svg>
+                </div>
+                <div>
+                  <h4 class="text-lg font-bold text-slate-100">Brian Daniel Zetina Arias</h4>
+                  <p class="text-xs font-mono text-slate-400">23 años · Playa del Carmen, Quintana Roo, México</p>
+                </div>
+              </div>
+              <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-4">
+                Soy un ingeniero en software enfocado en resolver problemas complejos mediante lógica backend, diseño de contratos de API RESTful y normalización eficiente de bases de datos relacionales.
               </p>
-              <p>
-                Cuento con el título de <strong class="text-slate-100 font-semibold">Técnico Superior Universitario (TSU) en Desarrollo de Software Multiplataforma</strong> y actualmente finalizo la <strong class="text-slate-100 font-semibold">Ingeniería en Desarrollo y Gestión de Software</strong> en la Universidad Tecnológica de la Riviera Maya (UTRM), habiendo culminado satisfactoriamente mis prácticas profesionales.
+              <p class="text-slate-400 text-sm leading-relaxed">
+                Mi objetivo es diseñar sistemas sólidos, seguros y escalables donde el rendimiento y la consistencia de los datos sean la máxima prioridad.
               </p>
             </div>
-            <div class="space-y-4">
-              <p>
-                Mi especialidad técnica se centra en el ecosistema <strong class="text-slate-100 font-semibold">Python</strong> y el framework <strong class="text-slate-100 font-semibold">FastAPI</strong>, implementando arquitecturas RESTful claras, seguras y de fácil integración con bases de datos como <strong class="text-slate-100 font-semibold">SQLite</strong>.
-              </p>
-              <p>
-                Cuento con dominio del <strong class="text-slate-100 font-semibold">Español (Nativo)</strong> y nivel <strong class="text-slate-100 font-semibold">Inglés Intermedio</strong> con práctica activa continua en lectura técnica, gramática y pronunciación.
-              </p>
-            </div>
-          </div>
 
-          <!-- Métricas del Dashboard -->
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-10">
-            <div class="p-4 rounded-xl bg-slate-900/50 border border-slate-800">
-              <span class="block text-2xl font-bold text-slate-100 font-mono">UTRM</span>
-              <span class="text-xs text-slate-400 font-mono">TSU &amp; Ingeniería</span>
+            <!-- Tarjeta 2: Formación Académica UTRM -->
+            <div class="p-6 sm:p-8 rounded-2xl bg-slate-900/50 border border-slate-800 hover:border-slate-700 transition-all flex flex-col justify-between">
+              <div>
+                <div class="p-2.5 w-fit rounded-xl bg-emerald-950/60 border border-emerald-800/50 text-emerald-400 mb-4">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+                  </svg>
+                </div>
+                <h4 class="text-base font-bold text-slate-100 mb-1">Universidad Tecnológica de la Riviera Maya</h4>
+                <p class="text-xs font-mono text-emerald-400 mb-3">UTRM · Doble Grado</p>
+                <ul class="text-xs text-slate-300 space-y-2 leading-relaxed">
+                  <li>• <strong class="text-slate-100">Ingeniería:</strong> Desarrollo y Gestión de Software (Último cuatrimestre).</li>
+                  <li>• <strong class="text-slate-100">TSU:</strong> Desarrollo de Software Multiplataforma (Graduado).</li>
+                </ul>
+              </div>
+              <div class="mt-4 pt-4 border-t border-slate-800 text-[11px] font-mono text-slate-400">
+                Prácticas profesionales cursadas
+              </div>
             </div>
-            <div class="p-4 rounded-xl bg-slate-900/50 border border-slate-800">
-              <span class="block text-2xl font-bold text-slate-100 font-mono">FastAPI</span>
-              <span class="text-xs text-slate-400 font-mono">Python Backend</span>
+
+            <!-- Tarjeta 3: Especialidad & Filosofía -->
+            <div class="p-6 rounded-2xl bg-slate-900/50 border border-slate-800 hover:border-slate-700 transition-all">
+              <h4 class="text-sm font-mono font-bold text-blue-400 uppercase tracking-wider mb-2">Especialidad</h4>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                Desarrollo Backend con <strong class="text-slate-100">Python</strong> &amp; <strong class="text-slate-100">FastAPI</strong>. Creación de endpoints tipados, validación con Pydantic y generación dinámica de documentos.
+              </p>
             </div>
-            <div class="p-4 rounded-xl bg-slate-900/50 border border-slate-800">
-              <span class="block text-2xl font-bold text-slate-100 font-mono">SQLite</span>
-              <span class="text-xs text-slate-400 font-mono">Modelado &amp; SQL</span>
+
+            <!-- Tarjeta 4: Persistencia & SQL -->
+            <div class="p-6 rounded-2xl bg-slate-900/50 border border-slate-800 hover:border-slate-700 transition-all">
+              <h4 class="text-sm font-mono font-bold text-emerald-400 uppercase tracking-wider mb-2">Bases de Datos</h4>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                Modelado Entidad-Relación y normalización en <strong class="text-slate-100">SQLite</strong>. Optimización de consultas, prevención de redundancia e integridad referencial.
+              </p>
             </div>
-            <div class="p-4 rounded-xl bg-slate-900/50 border border-slate-800">
-              <span class="block text-2xl font-bold text-slate-100 font-mono">ES / EN</span>
-              <span class="text-xs text-slate-400 font-mono">Nativo / Intermedio</span>
+
+            <!-- Tarjeta 5: Idiomas & Comunicación -->
+            <div class="p-6 rounded-2xl bg-slate-900/50 border border-slate-800 hover:border-slate-700 transition-all">
+              <h4 class="text-sm font-mono font-bold text-purple-400 uppercase tracking-wider mb-2">Idiomas</h4>
+              <div class="space-y-1 text-sm text-slate-300">
+                <p>• <strong class="text-slate-100">Español:</strong> Nativo</p>
+                <p>• <strong class="text-slate-100">Inglés:</strong> Nivel Intermedio (Lectura, gramática y pronunciación activa)</p>
+              </div>
             </div>
+
           </div>
         </div>
       </section>
 
-      <!-- 3. Sección Habilidades (#habilidades) -->
-      <section id="habilidades" class="py-24 border-b border-slate-800/80 scroll-mt-16">
+      <!-- 3. Sección Habilidades Técnicas (#habilidades) Interactiva -->
+      <section id="habilidades" class="py-20 md:py-24 border-b border-slate-800/80 scroll-mt-20">
         <div>
-          <h2 class="text-xs font-mono font-semibold text-blue-400 uppercase tracking-widest mb-2">02. Competencias Clave</h2>
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-blue-500 font-mono text-sm font-bold">02.</span>
+            <h2 class="text-xs font-mono font-semibold text-blue-400 uppercase tracking-widest">Stack &amp; Competencias</h2>
+          </div>
           <h3 class="text-3xl sm:text-4xl font-bold text-slate-100 tracking-tight mb-8">Habilidades Técnicas</h3>
 
+          <!-- Filtros Rápidos de Habilidades -->
+          <div class="flex flex-wrap gap-2 mb-8">
+            <button class="skill-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-blue-600 text-white transition-all" data-filter="all">
+              Todos
+            </button>
+            <button class="skill-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-slate-900 border border-slate-800 text-slate-400 hover:text-slate-200 transition-all" data-filter="backend">
+              Backend
+            </button>
+            <button class="skill-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-slate-900 border border-slate-800 text-slate-400 hover:text-slate-200 transition-all" data-filter="db">
+              Bases de Datos
+            </button>
+            <button class="skill-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-slate-900 border border-slate-800 text-slate-400 hover:text-slate-200 transition-all" data-filter="tools">
+              Herramientas &amp; Gestión
+            </button>
+          </div>
+
           <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <!-- Backend & Lenguajes -->
-            <div class="p-6 rounded-xl bg-slate-900/40 border border-slate-800/80 hover:border-slate-700 transition-colors">
+            
+            <!-- Grupo Backend -->
+            <div class="skill-group p-6 rounded-2xl bg-slate-900/40 border border-slate-800 hover:border-slate-700 transition-all" data-category="backend">
               <div class="flex items-center gap-3 mb-4">
-                <div class="p-2 rounded-lg bg-blue-950/50 border border-blue-900/40 text-blue-400">
+                <div class="p-2 rounded-xl bg-blue-950/60 border border-blue-800/40 text-blue-400">
                   <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
                   </svg>
                 </div>
-                <h4 class="text-lg font-bold text-slate-200">Backend &amp; Lógica</h4>
+                <h4 class="text-base font-bold text-slate-200">Backend &amp; Lógica</h4>
               </div>
               <div class="flex flex-wrap gap-2">
-                <span class="px-3 py-1 rounded-md text-xs font-mono font-medium bg-slate-800/80 text-slate-300 border border-slate-700/60">Python</span>
-                <span class="px-3 py-1 rounded-md text-xs font-mono font-medium bg-slate-800/80 text-slate-300 border border-slate-700/60">FastAPI</span>
-                <span class="px-3 py-1 rounded-md text-xs font-mono font-medium bg-slate-800/80 text-slate-300 border border-slate-700/60">APIs RESTful</span>
-                <span class="px-3 py-1 rounded-md text-xs font-mono font-medium bg-slate-800/80 text-slate-300 border border-slate-700/60">Estructuras de Datos</span>
-                <span class="px-3 py-1 rounded-md text-xs font-mono font-medium bg-slate-800/80 text-slate-300 border border-slate-700/60">Lógica de Algoritmos</span>
-                <span class="px-3 py-1 rounded-md text-xs font-mono font-medium bg-slate-800/80 text-slate-300 border border-slate-700/60">Generación PDF</span>
+                <span class="skill-badge px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-slate-800/80 text-blue-300 border border-slate-700/60 hover:border-blue-500/50 hover:bg-blue-950/30 transition-all cursor-default">Python</span>
+                <span class="skill-badge px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-slate-800/80 text-blue-300 border border-slate-700/60 hover:border-blue-500/50 hover:bg-blue-950/30 transition-all cursor-default">FastAPI</span>
+                <span class="skill-badge px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-slate-800/80 text-slate-300 border border-slate-700/60 hover:border-blue-500/50 transition-all cursor-default">APIs RESTful</span>
+                <span class="skill-badge px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-slate-800/80 text-slate-300 border border-slate-700/60 hover:border-blue-500/50 transition-all cursor-default">Estructuras de Datos</span>
+                <span class="skill-badge px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-slate-800/80 text-slate-300 border border-slate-700/60 hover:border-blue-500/50 transition-all cursor-default">Lógica de Algoritmos</span>
+                <span class="skill-badge px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-slate-800/80 text-slate-300 border border-slate-700/60 hover:border-blue-500/50 transition-all cursor-default">Generación PDF</span>
               </div>
             </div>
 
-            <!-- Bases de Datos & Persistencia -->
-            <div class="p-6 rounded-xl bg-slate-900/40 border border-slate-800/80 hover:border-slate-700 transition-colors">
+            <!-- Grupo Bases de Datos -->
+            <div class="skill-group p-6 rounded-2xl bg-slate-900/40 border border-slate-800 hover:border-slate-700 transition-all" data-category="db">
               <div class="flex items-center gap-3 mb-4">
-                <div class="p-2 rounded-lg bg-emerald-950/50 border border-emerald-900/40 text-emerald-400">
+                <div class="p-2 rounded-xl bg-emerald-950/60 border border-emerald-800/40 text-emerald-400">
                   <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" />
                   </svg>
                 </div>
-                <h4 class="text-lg font-bold text-slate-200">Datos &amp; SQL</h4>
+                <h4 class="text-base font-bold text-slate-200">Datos &amp; SQL</h4>
               </div>
               <div class="flex flex-wrap gap-2">
-                <span class="px-3 py-1 rounded-md text-xs font-mono font-medium bg-slate-800/80 text-slate-300 border border-slate-700/60">SQLite</span>
-                <span class="px-3 py-1 rounded-md text-xs font-mono font-medium bg-slate-800/80 text-slate-300 border border-slate-700/60">Normalización BD</span>
-                <span class="px-3 py-1 rounded-md text-xs font-mono font-medium bg-slate-800/80 text-slate-300 border border-slate-700/60">SQL Relacional</span>
-                <span class="px-3 py-1 rounded-md text-xs font-mono font-medium bg-slate-800/80 text-slate-300 border border-slate-700/60">Modelado de Datos</span>
-                <span class="px-3 py-1 rounded-md text-xs font-mono font-medium bg-slate-800/80 text-slate-300 border border-slate-700/60">Procesamiento Demográfico</span>
+                <span class="skill-badge px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-slate-800/80 text-emerald-300 border border-slate-700/60 hover:border-emerald-500/50 hover:bg-emerald-950/30 transition-all cursor-default">SQLite</span>
+                <span class="skill-badge px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-slate-800/80 text-slate-300 border border-slate-700/60 hover:border-emerald-500/50 transition-all cursor-default">Normalización BD</span>
+                <span class="skill-badge px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-slate-800/80 text-slate-300 border border-slate-700/60 hover:border-emerald-500/50 transition-all cursor-default">SQL Relacional</span>
+                <span class="skill-badge px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-slate-800/80 text-slate-300 border border-slate-700/60 hover:border-emerald-500/50 transition-all cursor-default">Modelado de Datos</span>
+                <span class="skill-badge px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-slate-800/80 text-slate-300 border border-slate-700/60 hover:border-emerald-500/50 transition-all cursor-default">Datos Demográficos</span>
               </div>
             </div>
 
-            <!-- Metodologías, Idiomas & Herramientas -->
-            <div class="p-6 rounded-xl bg-slate-900/40 border border-slate-800/80 hover:border-slate-700 transition-colors">
+            <!-- Grupo Herramientas -->
+            <div class="skill-group p-6 rounded-2xl bg-slate-900/40 border border-slate-800 hover:border-slate-700 transition-all" data-category="tools">
               <div class="flex items-center gap-3 mb-4">
-                <div class="p-2 rounded-lg bg-indigo-950/50 border border-indigo-900/40 text-indigo-400">
+                <div class="p-2 rounded-xl bg-purple-950/60 border border-purple-800/40 text-purple-400">
                   <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                   </svg>
                 </div>
-                <h4 class="text-lg font-bold text-slate-200">Gestión &amp; Comunicación</h4>
+                <h4 class="text-base font-bold text-slate-200">Herramientas &amp; Metodología</h4>
               </div>
               <div class="flex flex-wrap gap-2">
-                <span class="px-3 py-1 rounded-md text-xs font-mono font-medium bg-slate-800/80 text-slate-300 border border-slate-700/60">Git &amp; GitHub</span>
-                <span class="px-3 py-1 rounded-md text-xs font-mono font-medium bg-slate-800/80 text-slate-300 border border-slate-700/60">Modelo Canvas</span>
-                <span class="px-3 py-1 rounded-md text-xs font-mono font-medium bg-slate-800/80 text-slate-300 border border-slate-700/60">Documentación Técnica</span>
-                <span class="px-3 py-1 rounded-md text-xs font-mono font-medium bg-slate-800/80 text-slate-300 border border-slate-700/60">Español (Nativo)</span>
-                <span class="px-3 py-1 rounded-md text-xs font-mono font-medium bg-slate-800/80 text-slate-300 border border-slate-700/60">Inglés (Intermedio B1)</span>
+                <span class="skill-badge px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-slate-800/80 text-purple-300 border border-slate-700/60 hover:border-purple-500/50 hover:bg-purple-950/30 transition-all cursor-default">Git &amp; GitHub</span>
+                <span class="skill-badge px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-slate-800/80 text-purple-300 border border-slate-700/60 hover:border-purple-500/50 hover:bg-purple-950/30 transition-all cursor-default">Modelo Canvas</span>
+                <span class="skill-badge px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-slate-800/80 text-slate-300 border border-slate-700/60 hover:border-purple-500/50 transition-all cursor-default">Documentación Técnica</span>
+                <span class="skill-badge px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-slate-800/80 text-slate-300 border border-slate-700/60 hover:border-purple-500/50 transition-all cursor-default">Diseño de Sistemas</span>
               </div>
             </div>
+
           </div>
         </div>
       </section>
 
-      <!-- 4. Sección Proyectos (#proyectos) -->
-      <section id="proyectos" class="py-24 border-b border-slate-800/80 scroll-mt-16">
-        <div class="mb-12">
-          <h2 class="text-xs font-mono font-semibold text-blue-400 uppercase tracking-widest mb-2">03. Portafolio de Código</h2>
+      <!-- 4. Sección Proyectos (#proyectos) Grid Estilo Dashboard -->
+      <section id="proyectos" class="py-20 md:py-24 border-b border-slate-800/80 scroll-mt-20">
+        <div class="mb-10">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-blue-500 font-mono text-sm font-bold">03.</span>
+            <h2 class="text-xs font-mono font-semibold text-blue-400 uppercase tracking-widest">Portafolio Técnico</h2>
+          </div>
           <h3 class="text-3xl sm:text-4xl font-bold text-slate-100 tracking-tight">Proyectos Destacados</h3>
+          <p class="text-slate-400 text-sm mt-2">Casos prácticos de ingeniería, APIs y estructuración de software.</p>
         </div>
 
-        <!-- Grid de Proyectos (Panel / Dashboard) -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 items-start">
           {proyectos.map(async (proyecto) => {
             const { Content } = await render(proyecto);
@@ -251,37 +435,39 @@ proyectos.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
             
             return (
               <article 
-                class="bg-slate-900/50 border border-slate-800 rounded-xl p-6 md:p-7 shadow-sm hover:border-slate-700 hover:bg-slate-900/80 transition-colors duration-200 flex flex-col h-full"
+                class="group bg-slate-900/50 border border-slate-800 hover:border-blue-500/40 rounded-2xl p-6 sm:p-7 shadow-xl hover:shadow-2xl hover:shadow-blue-500/5 transition-all duration-300 flex flex-col h-full relative overflow-hidden backdrop-blur-sm"
                 aria-labelledby={`project-${proyecto.id}`}
               >
+                <!-- Indicador visual superior -->
+                <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-500 to-indigo-500 opacity-0 group-hover:opacity-100 transition-opacity"></div>
                 
-                <header class="mb-6">
-                  <div class="flex items-start justify-between gap-4 mb-3">
+                <header class="mb-5">
+                  <div class="flex items-start justify-between gap-3 mb-3">
                     <h4 
                       id={`project-${proyecto.id}`}
-                      class="text-xl md:text-2xl font-bold text-slate-100 tracking-tight"
+                      class="text-xl font-bold text-slate-100 group-hover:text-blue-300 transition-colors tracking-tight"
                     >
                       {proyecto.data.title}
                     </h4>
                     <time 
                       datetime={formattedDate}
-                      class="shrink-0 text-xs font-mono text-slate-400 bg-slate-800/80 border border-slate-700/60 px-2.5 py-1 rounded-md"
+                      class="shrink-0 text-xs font-mono text-slate-400 bg-slate-950 border border-slate-800 px-2.5 py-1 rounded-lg"
                     >
                       {formattedDate}
                     </time>
                   </div>
 
-                  <p class="text-slate-300 text-sm md:text-base leading-relaxed mb-4">
+                  <p class="text-slate-300 text-sm leading-relaxed mb-5">
                     {proyecto.data.description}
                   </p>
                   
                   <!-- Stack Tecnológico -->
                   <ul 
-                    class="flex flex-wrap gap-2 list-none p-0 m-0" 
+                    class="flex flex-wrap gap-1.5 list-none p-0 m-0" 
                     aria-label={`Tecnologías utilizadas en ${proyecto.data.title}`}
                   >
                     {proyecto.data.techStack.map((tech) => (
-                      <li class="bg-blue-950/40 text-blue-400 border border-blue-900/50 px-2.5 py-1 rounded-md text-xs font-mono font-semibold">
+                      <li class="bg-blue-950/40 text-blue-300 border border-blue-900/50 px-2.5 py-0.5 rounded-md text-xs font-mono font-medium">
                         {tech}
                       </li>
                     ))}
@@ -304,8 +490,8 @@ proyectos.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
                   )}
                 </header>
                 
-                <!-- Contenedor del Markdown renderizado con Tailwind Typography -->
-                <div class="mt-auto pt-6 border-t border-slate-800/80 prose prose-invert prose-slate max-w-none text-sm leading-relaxed prose-headings:font-bold prose-h2:text-base prose-h2:text-slate-200 prose-h3:text-sm prose-h3:text-blue-400 prose-p:text-slate-300 prose-strong:text-slate-100 prose-code:font-mono">
+                <!-- Contenedor del Markdown con Tipografía y Acordeón -->
+                <div class="mt-auto pt-5 border-t border-slate-800/80 prose prose-invert prose-slate max-w-none text-sm leading-relaxed prose-headings:font-bold prose-h2:text-base prose-h2:text-slate-200 prose-h3:text-sm prose-h3:text-blue-400 prose-p:text-slate-300 prose-strong:text-slate-100 prose-code:font-mono">
                   <Content />
                 </div>
                 
@@ -316,99 +502,131 @@ proyectos.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
       </section>
 
       <!-- 5. Sección Experiencia/Formación (#experiencia) -->
-      <section id="experiencia" class="py-24 border-b border-slate-800/80 scroll-mt-16">
+      <section id="experiencia" class="py-20 md:py-24 border-b border-slate-800/80 scroll-mt-20">
         <div class="max-w-4xl">
-          <h2 class="text-xs font-mono font-semibold text-blue-400 uppercase tracking-widest mb-2">04. Trayectoria</h2>
-          <h3 class="text-3xl sm:text-4xl font-bold text-slate-100 tracking-tight mb-12">Experiencia &amp; Formación</h3>
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-blue-500 font-mono text-sm font-bold">04.</span>
+            <h2 class="text-xs font-mono font-semibold text-blue-400 uppercase tracking-widest">Experiencia &amp; Educación</h2>
+          </div>
+          <h3 class="text-3xl sm:text-4xl font-bold text-slate-100 tracking-tight mb-12">Trayectoria Profesional</h3>
 
-          <div class="relative border-l border-slate-800 ml-3 md:ml-6 space-y-12">
-            <!-- Timeline Item 1: Prácticas Profesionales -->
-            <div class="relative pl-8 md:pl-10">
-              <div class="absolute -left-1.5 top-1.5 w-3 h-3 rounded-full bg-blue-500 ring-4 ring-slate-950"></div>
-              <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 mb-2">
-                <h4 class="text-xl font-bold text-slate-100">Desarrollador Backend (Prácticas Profesionales)</h4>
-                <time class="text-xs font-mono text-blue-400 bg-blue-950/40 border border-blue-900/50 px-2.5 py-0.5 rounded">Mayo 2026 — Julio 2026</time>
-              </div>
-              <p class="text-sm font-semibold text-slate-400 mb-3">Instituto de la Juventud del Municipio de Solidaridad</p>
-              <p class="text-slate-300 text-sm leading-relaxed mb-3">
-                Desarrollo e implementación integral del backend mediante una API RESTful con <strong class="text-slate-200">Python</strong>, <strong class="text-slate-200">FastAPI</strong> y <strong class="text-slate-200">SQLite</strong>. El proyecto comprendió la normalización de la base de datos, estructuración del procesamiento de datos demográficos y la automatización en la generación y entrega de reportes en formato PDF.
-              </p>
-              <div class="flex flex-wrap gap-2">
-                <span class="text-xs font-mono text-slate-400 bg-slate-900 border border-slate-800 px-2.5 py-0.5 rounded">Python</span>
-                <span class="text-xs font-mono text-slate-400 bg-slate-900 border border-slate-800 px-2.5 py-0.5 rounded">FastAPI</span>
-                <span class="text-xs font-mono text-slate-400 bg-slate-900 border border-slate-800 px-2.5 py-0.5 rounded">SQLite</span>
-                <span class="text-xs font-mono text-slate-400 bg-slate-900 border border-slate-800 px-2.5 py-0.5 rounded">Reportes PDF</span>
+          <div class="relative border-l-2 border-slate-800 ml-4 sm:ml-6 space-y-12">
+            
+            <!-- Timeline 1: Prácticas Solidaridad -->
+            <div class="relative pl-7 sm:pl-9 group">
+              <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-blue-500 ring-4 ring-slate-950 group-hover:scale-125 transition-transform shadow-lg shadow-blue-500/50"></div>
+              <div class="p-6 rounded-2xl bg-slate-900/50 border border-slate-800 hover:border-slate-700 transition-all">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-2">
+                  <h4 class="text-lg font-bold text-slate-100 group-hover:text-blue-300 transition-colors">
+                    Desarrollador Backend (Prácticas Profesionales)
+                  </h4>
+                  <time class="text-xs font-mono text-blue-400 bg-blue-950/60 border border-blue-800/50 px-2.5 py-0.5 rounded-md w-fit">
+                    Mayo 2026 — Julio 2026
+                  </time>
+                </div>
+                <p class="text-xs font-mono text-slate-400 mb-3">Instituto de la Juventud del Municipio de Solidaridad</p>
+                <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                  Desarrollo de una API RESTful integral con <strong class="text-slate-100 font-semibold">Python</strong>, <strong class="text-slate-100 font-semibold">FastAPI</strong> y <strong class="text-slate-100 font-semibold">SQLite</strong> para la gestión, normalización y procesamiento de datos demográficos, incluyendo la generación automatizada de reportes en formato PDF.
+                </p>
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="text-xs font-mono text-slate-300 bg-slate-950 border border-slate-800 px-2.5 py-0.5 rounded">FastAPI</span>
+                  <span class="text-xs font-mono text-slate-300 bg-slate-950 border border-slate-800 px-2.5 py-0.5 rounded">Python</span>
+                  <span class="text-xs font-mono text-slate-300 bg-slate-950 border border-slate-800 px-2.5 py-0.5 rounded">SQLite</span>
+                  <span class="text-xs font-mono text-slate-300 bg-slate-950 border border-slate-800 px-2.5 py-0.5 rounded">Reportes PDF</span>
+                </div>
               </div>
             </div>
 
-            <!-- Timeline Item 2: ByMe FixIt -->
-            <div class="relative pl-8 md:pl-10">
-              <div class="absolute -left-1.5 top-1.5 w-3 h-3 rounded-full bg-slate-700 ring-4 ring-slate-950"></div>
-              <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 mb-2">
-                <h4 class="text-xl font-bold text-slate-100">Diseño &amp; Documentación de Plataforma Web</h4>
-                <time class="text-xs font-mono text-slate-400 bg-slate-900 border border-slate-800 px-2.5 py-0.5 rounded">Febrero 2026</time>
-              </div>
-              <p class="text-sm font-semibold text-slate-400 mb-3">Proyecto "ByMe FixIt" (Gestión de Incidentes)</p>
-              <p class="text-slate-300 text-sm leading-relaxed mb-3">
-                Participación en el diseño técnico y estructuración del sistema para la gestión de incidentes de mantenimiento. Colaboración activa en la definición del modelo de negocio (Canvas), especificación de requerimientos técnicos, diseño de material visual y estructuración de la presentación ejecutiva.
-              </p>
-              <div class="flex flex-wrap gap-2">
-                <span class="text-xs font-mono text-slate-400 bg-slate-900 border border-slate-800 px-2.5 py-0.5 rounded">Modelo Canvas</span>
-                <span class="text-xs font-mono text-slate-400 bg-slate-900 border border-slate-800 px-2.5 py-0.5 rounded">Documentación</span>
-                <span class="text-xs font-mono text-slate-400 bg-slate-900 border border-slate-800 px-2.5 py-0.5 rounded">Gestión Web</span>
+            <!-- Timeline 2: ByMe FixIt -->
+            <div class="relative pl-7 sm:pl-9 group">
+              <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-slate-700 ring-4 ring-slate-950 group-hover:scale-125 group-hover:bg-blue-400 transition-all"></div>
+              <div class="p-6 rounded-2xl bg-slate-900/50 border border-slate-800 hover:border-slate-700 transition-all">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-2">
+                  <h4 class="text-lg font-bold text-slate-100 group-hover:text-blue-300 transition-colors">
+                    Diseño y Documentación de Plataforma Web
+                  </h4>
+                  <time class="text-xs font-mono text-slate-400 bg-slate-950 border border-slate-800 px-2.5 py-0.5 rounded-md w-fit">
+                    Febrero 2026
+                  </time>
+                </div>
+                <p class="text-xs font-mono text-slate-400 mb-3">Proyecto "ByMe FixIt" (Gestión de Incidentes)</p>
+                <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                  Colaboración en el diseño de arquitectura y especificaciones del sistema. Participación activa en la elaboración del modelo de negocio (Canvas), estructuración de la documentación técnica y diseño de material visual.
+                </p>
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="text-xs font-mono text-slate-300 bg-slate-950 border border-slate-800 px-2.5 py-0.5 rounded">Modelo Canvas</span>
+                  <span class="text-xs font-mono text-slate-300 bg-slate-950 border border-slate-800 px-2.5 py-0.5 rounded">Documentación</span>
+                </div>
               </div>
             </div>
 
-            <!-- Timeline Item 3: Educación UTRM - Ingeniería -->
-            <div class="relative pl-8 md:pl-10">
-              <div class="absolute -left-1.5 top-1.5 w-3 h-3 rounded-full bg-slate-700 ring-4 ring-slate-950"></div>
-              <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 mb-2">
-                <h4 class="text-xl font-bold text-slate-100">Ingeniería en Desarrollo y Gestión de Software</h4>
-                <time class="text-xs font-mono text-slate-400 bg-slate-900 border border-slate-800 px-2.5 py-0.5 rounded">Último Cuatrimestre</time>
+            <!-- Timeline 3: UTRM Ingeniería -->
+            <div class="relative pl-7 sm:pl-9 group">
+              <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-slate-700 ring-4 ring-slate-950 group-hover:scale-125 group-hover:bg-emerald-400 transition-all"></div>
+              <div class="p-6 rounded-2xl bg-slate-900/50 border border-slate-800 hover:border-slate-700 transition-all">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-2">
+                  <h4 class="text-lg font-bold text-slate-100 group-hover:text-emerald-300 transition-colors">
+                    Ingeniería en Desarrollo y Gestión de Software
+                  </h4>
+                  <time class="text-xs font-mono text-emerald-400 bg-emerald-950/60 border border-emerald-800/50 px-2.5 py-0.5 rounded-md w-fit">
+                    Último Cuatrimestre
+                  </time>
+                </div>
+                <p class="text-xs font-mono text-slate-400 mb-3">Universidad Tecnológica de la Riviera Maya (UTRM)</p>
+                <p class="text-slate-300 text-sm leading-relaxed">
+                  Especialización en metodologías de desarrollo, calidad de software, pruebas, arquitectura de sistemas y culminación de periodo de estadías profesionales.
+                </p>
               </div>
-              <p class="text-sm font-semibold text-slate-400 mb-3">Universidad Tecnológica de la Riviera Maya (UTRM)</p>
-              <p class="text-slate-300 text-sm leading-relaxed">
-                Formación avanzada en gestión de proyectos de software, arquitecturas distribuidas, seguridad, buenas prácticas de desarrollo y culminación exitosa del periodo de estadías/prácticas profesionales.
-              </p>
             </div>
 
-            <!-- Timeline Item 4: Educación UTRM - TSU -->
-            <div class="relative pl-8 md:pl-10">
-              <div class="absolute -left-1.5 top-1.5 w-3 h-3 rounded-full bg-slate-700 ring-4 ring-slate-950"></div>
-              <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 mb-2">
-                <h4 class="text-xl font-bold text-slate-100">T.S.U. en Desarrollo de Software Multiplataforma</h4>
-                <time class="text-xs font-mono text-slate-400 bg-slate-900 border border-slate-800 px-2.5 py-0.5 rounded">Graduado</time>
+            <!-- Timeline 4: UTRM TSU -->
+            <div class="relative pl-7 sm:pl-9 group">
+              <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-slate-700 ring-4 ring-slate-950 group-hover:scale-125 group-hover:bg-emerald-400 transition-all"></div>
+              <div class="p-6 rounded-2xl bg-slate-900/50 border border-slate-800 hover:border-slate-700 transition-all">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-2">
+                  <h4 class="text-lg font-bold text-slate-100 group-hover:text-emerald-300 transition-colors">
+                    T.S.U. en Desarrollo de Software Multiplataforma
+                  </h4>
+                  <time class="text-xs font-mono text-slate-400 bg-slate-950 border border-slate-800 px-2.5 py-0.5 rounded-md w-fit">
+                    Graduado
+                  </time>
+                </div>
+                <p class="text-xs font-mono text-slate-400 mb-3">Universidad Tecnológica de la Riviera Maya (UTRM)</p>
+                <p class="text-slate-300 text-sm leading-relaxed">
+                  Fundamentos de programación estructurada, orientación a objetos, diseño y normalización de bases de datos relacionales, estructuras de datos y desarrollo web.
+                </p>
               </div>
-              <p class="text-sm font-semibold text-slate-400 mb-3">Universidad Tecnológica de la Riviera Maya (UTRM)</p>
-              <p class="text-slate-300 text-sm leading-relaxed">
-                Bases de ingeniería de software: programación estructurada y orientada a objetos, diseño y normalización de bases de datos relacionales, estructuras de datos y protocolos web.
-              </p>
             </div>
+
           </div>
         </div>
       </section>
 
-      <!-- 6. Sección Contacto (#contacto) -->
-      <section id="contacto" class="py-24 scroll-mt-16">
+      <!-- 6. Sección Contacto (#contacto) Interactiva -->
+      <section id="contacto" class="py-20 md:py-28 scroll-mt-20">
         <div class="max-w-4xl">
-          <h2 class="text-xs font-mono font-semibold text-blue-400 uppercase tracking-widest mb-2">05. Comunicación</h2>
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-blue-500 font-mono text-sm font-bold">05.</span>
+            <h2 class="text-xs font-mono font-semibold text-blue-400 uppercase tracking-widest">Contacto Directo</h2>
+          </div>
           <h3 class="text-3xl sm:text-4xl font-bold text-slate-100 tracking-tight mb-4">Iniciemos una conversación</h3>
-          <p class="text-slate-400 text-base leading-relaxed mb-10 max-w-2xl">
-            ¿Tienes una propuesta laboral, un proyecto backend o deseas ponerte en contacto conmigo? Envíame un mensaje o comunícate directamente por mis canales oficiales.
+          <p class="text-slate-400 text-sm sm:text-base leading-relaxed mb-10 max-w-2xl">
+            ¿Tienes una propuesta laboral, un proyecto backend o deseas conectar conmigo? Puedes enviarme un mensaje o contactarme directamente a través de mis canales.
           </p>
 
-          <div class="grid grid-cols-1 md:grid-cols-5 gap-10">
-            <!-- Formulario Minimalista Estático -->
-            <form class="md:col-span-3 space-y-4" action="mailto:brianzetina07@gmail.com" method="POST" enctype="text/plain">
+          <div class="grid grid-cols-1 md:grid-cols-5 gap-8">
+            
+            <!-- Formulario Minimalista con feedback visual -->
+            <form id="contact-form" class="md:col-span-3 space-y-4 p-6 sm:p-7 rounded-2xl bg-slate-900/50 border border-slate-800" action="mailto:brianzetina07@gmail.com" method="POST" enctype="text/plain">
               <div>
-                <label for="name" class="block text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">Nombre</label>
+                <label for="name" class="block text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">Nombre / Empresa</label>
                 <input 
                   type="text" 
                   id="name" 
                   name="name" 
                   required 
                   placeholder="Tu nombre o empresa"
-                  class="w-full px-4 py-3 rounded-lg bg-slate-900/80 border border-slate-800 text-slate-200 placeholder-slate-500 focus:outline-none focus:border-blue-500 text-sm transition-colors"
+                  class="w-full px-4 py-3 rounded-xl bg-slate-950/80 border border-slate-800 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-sm transition-all"
                 />
               </div>
               <div>
@@ -419,7 +637,7 @@ proyectos.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
                   name="email" 
                   required 
                   placeholder="tu@email.com"
-                  class="w-full px-4 py-3 rounded-lg bg-slate-900/80 border border-slate-800 text-slate-200 placeholder-slate-500 focus:outline-none focus:border-blue-500 text-sm transition-colors"
+                  class="w-full px-4 py-3 rounded-xl bg-slate-950/80 border border-slate-800 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-sm transition-all"
                 />
               </div>
               <div>
@@ -429,72 +647,222 @@ proyectos.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
                   name="message" 
                   rows="4" 
                   required 
-                  placeholder="Describe tu propuesta o proyecto..."
-                  class="w-full px-4 py-3 rounded-lg bg-slate-900/80 border border-slate-800 text-slate-200 placeholder-slate-500 focus:outline-none focus:border-blue-500 text-sm transition-colors resize-none"
+                  placeholder="Detalles sobre tu propuesta o proyecto..."
+                  class="w-full px-4 py-3 rounded-xl bg-slate-950/80 border border-slate-800 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-sm transition-all resize-none"
                 ></textarea>
               </div>
               <button 
                 type="submit" 
-                class="w-full py-3 px-6 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm transition-all shadow-lg shadow-blue-500/20"
+                class="w-full py-3 px-6 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm transition-all shadow-lg shadow-blue-500/25 active:scale-[0.99] flex items-center justify-center gap-2"
               >
-                Enviar Mensaje
+                <span>Enviar Mensaje</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
               </button>
             </form>
 
-            <!-- Canales Directos -->
-            <div class="md:col-span-2 flex flex-col justify-between space-y-6">
-              <div class="space-y-4">
-                <h4 class="text-sm font-mono font-semibold uppercase tracking-wider text-slate-300">Canales Directos</h4>
-                
-                <a 
-                  href="mailto:brianzetina07@gmail.com" 
-                  class="flex items-center gap-3 p-3.5 rounded-lg bg-slate-900/60 border border-slate-800 hover:border-slate-700 text-slate-300 hover:text-white transition-colors group"
-                >
-                  <svg class="w-5 h-5 text-blue-400 group-hover:scale-110 transition-transform shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                  </svg>
-                  <span class="text-xs font-mono truncate">brianzetina07@gmail.com</span>
-                </a>
-
-                <a 
-                  href="https://github.com/Brian-Dza" 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  class="flex items-center gap-3 p-3.5 rounded-lg bg-slate-900/60 border border-slate-800 hover:border-slate-700 text-slate-300 hover:text-white transition-colors group"
-                >
-                  <svg class="w-5 h-5 text-slate-400 group-hover:text-white group-hover:scale-110 transition-transform shrink-0" fill="currentColor" viewBox="0 0 24 24">
-                    <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" />
-                  </svg>
-                  <span class="text-xs font-mono">github.com/Brian-Dza</span>
-                </a>
-
-                <a 
-                  href="https://linkedin.com" 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  class="flex items-center gap-3 p-3.5 rounded-lg bg-slate-900/60 border border-slate-800 hover:border-slate-700 text-slate-300 hover:text-white transition-colors group"
-                >
-                  <svg class="w-5 h-5 text-blue-400 group-hover:scale-110 transition-transform shrink-0" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.3a1.64 1.64 0 1 0 0 3.28 1.64 1.64 0 0 0 0-3.28z" />
-                  </svg>
-                  <span class="text-xs font-mono">LinkedIn / Brian Zetina</span>
-                </a>
-
-                <div class="p-3.5 rounded-lg bg-slate-900/40 border border-slate-800/80 text-xs font-mono text-slate-400 flex items-center gap-2">
-                  <span class="w-2 h-2 rounded-full bg-blue-400"></span>
-                  Playa del Carmen, Quintana Roo, México
+            <!-- Tarjetas de Canales Directos con Copiado Rápido -->
+            <div class="md:col-span-2 flex flex-col justify-between space-y-4">
+              
+              <!-- Correo -->
+              <div class="p-4 rounded-2xl bg-slate-900/50 border border-slate-800 flex flex-col justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <div class="p-2 rounded-xl bg-blue-950/60 border border-blue-800/50 text-blue-400">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h5 class="text-xs font-mono text-slate-400">Email Directo</h5>
+                    <p class="text-xs font-mono text-slate-200 truncate">brianzetina07@gmail.com</p>
+                  </div>
                 </div>
+                <button 
+                  id="copy-email-btn"
+                  class="w-full text-xs font-mono py-1.5 px-3 rounded-lg bg-slate-950 border border-slate-800 hover:border-slate-700 text-slate-300 hover:text-white transition-all flex items-center justify-center gap-1.5"
+                >
+                  <svg class="w-3.5 h-3.5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                  </svg>
+                  <span>Copiar Correo</span>
+                </button>
               </div>
+
+              <!-- GitHub -->
+              <a 
+                href="https://github.com/Brian-Dza" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                class="p-4 rounded-2xl bg-slate-900/50 border border-slate-800 hover:border-slate-700 text-slate-300 hover:text-white transition-all group flex items-center justify-between"
+              >
+                <div class="flex items-center gap-3">
+                  <div class="p-2 rounded-xl bg-slate-950 border border-slate-800 text-slate-400 group-hover:text-white transition-colors">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                      <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h5 class="text-xs font-mono text-slate-400">GitHub</h5>
+                    <p class="text-xs font-mono text-slate-200">github.com/Brian-Dza</p>
+                  </div>
+                </div>
+                <svg class="w-4 h-4 text-slate-500 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+              </a>
+
+              <!-- LinkedIn -->
+              <a 
+                href="https://linkedin.com" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                class="p-4 rounded-2xl bg-slate-900/50 border border-slate-800 hover:border-slate-700 text-slate-300 hover:text-white transition-all group flex items-center justify-between"
+              >
+                <div class="flex items-center gap-3">
+                  <div class="p-2 rounded-xl bg-blue-950/40 border border-blue-900/50 text-blue-400">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.3a1.64 1.64 0 1 0 0 3.28 1.64 1.64 0 0 0 0-3.28z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h5 class="text-xs font-mono text-slate-400">LinkedIn</h5>
+                    <p class="text-xs font-mono text-slate-200">Brian Zetina</p>
+                  </div>
+                </div>
+                <svg class="w-4 h-4 text-slate-500 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+              </a>
+
+              <!-- Ubicación -->
+              <div class="p-3.5 rounded-xl bg-slate-900/30 border border-slate-800 text-xs font-mono text-slate-400 flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                Playa del Carmen, Quintana Roo, México
+              </div>
+
             </div>
+
           </div>
         </div>
       </section>
 
-      <!-- Footer Estático -->
+      <!-- Footer Estático Minimalista -->
       <footer class="py-12 border-t border-slate-900 text-center text-xs text-slate-500 font-mono">
-        <p>© {new Date().getFullYear()} Brian Daniel Zetina Arias — Ingeniero en Desarrollo y Gestión de Software (UTRM). 100% SSG en Astro 5.</p>
+        <p>© {new Date().getFullYear()} Brian Daniel Zetina Arias — Ingeniero en Desarrollo y Gestión de Software (UTRM).</p>
+        <p class="mt-1 text-slate-600">Construido con Astro 5, Tailwind CSS v4 &amp; Shiki.</p>
       </footer>
 
     </div>
+
+    <!-- Toast de Notificación Flotante -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+      <div class="px-4 py-2.5 rounded-xl bg-blue-600 text-white text-xs font-mono shadow-2xl flex items-center gap-2 border border-blue-400/40">
+        <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+        </svg>
+        <span id="toast-message">¡Copiado al portapapeles!</span>
+      </div>
+    </div>
+
+    <!-- Script de Interactividad Nativa (Vanilla JS ultraligero, 0 frameworks) -->
+    <script>
+      // 1. Manejo de pestañas interactivas en el widget de Terminal
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabContents = document.querySelectorAll('.tab-content');
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-target');
+          
+          tabBtns.forEach(b => {
+            b.classList.remove('text-slate-200', 'border-b-2', 'border-blue-500', 'bg-slate-900/60', 'font-semibold');
+            b.classList.add('text-slate-400');
+          });
+
+          btn.classList.add('text-slate-200', 'border-b-2', 'border-blue-500', 'bg-slate-900/60', 'font-semibold');
+          btn.classList.remove('text-slate-400');
+
+          tabContents.forEach(c => {
+            if (c.id === target) {
+              c.classList.remove('hidden');
+              c.classList.add('block');
+            } else {
+              c.classList.remove('block');
+              c.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      // 2. Filtro interactivo de Habilidades
+      const filterBtns = document.querySelectorAll('.skill-filter-btn');
+      const skillGroups = document.querySelectorAll('.skill-group');
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-filter');
+
+          filterBtns.forEach(b => {
+            b.classList.remove('bg-blue-600', 'text-white');
+            b.classList.add('bg-slate-900', 'text-slate-400');
+          });
+
+          btn.classList.add('bg-blue-600', 'text-white');
+          btn.classList.remove('bg-slate-900', 'text-slate-400');
+
+          skillGroups.forEach(group => {
+            const category = group.getAttribute('data-category');
+            if (filter === 'all' || filter === category) {
+              (group as HTMLElement).style.display = 'block';
+            } else {
+              (group as HTMLElement).style.display = 'none';
+            }
+          });
+        });
+      });
+
+      // 3. Sistema de Toast para Copiado al portapapeles
+      const toast = document.getElementById('toast');
+      const toastMessage = document.getElementById('toast-message');
+
+      function showToast(message: string) {
+        if (!toast || !toastMessage) return;
+        toastMessage.textContent = message;
+        toast.classList.remove('translate-y-20', 'opacity-0');
+        toast.classList.add('translate-y-0', 'opacity-100');
+
+        setTimeout(() => {
+          toast.classList.remove('translate-y-0', 'opacity-100');
+          toast.classList.add('translate-y-20', 'opacity-0');
+        }, 2200);
+      }
+
+      // Copiar Email
+      const copyEmailNav = document.getElementById('copy-email-nav');
+      const copyEmailBtn = document.getElementById('copy-email-btn');
+
+      [copyEmailNav, copyEmailBtn].forEach(el => {
+        el?.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText('brianzetina07@gmail.com');
+            showToast('✓ Correo copiado: brianzetina07@gmail.com');
+          } catch (e) {
+            showToast('brianzetina07@gmail.com');
+          }
+        });
+      });
+
+      // Copiar cURL command
+      const curlCard = document.getElementById('curl-card');
+      curlCard?.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText('curl -X GET https://brian-backend.dev/api/profile');
+          showToast('✓ Comando cURL copiado al portapapeles');
+        } catch (e) {
+          showToast('Comando cURL listo');
+        }
+      });
+    </script>
   </body>
 </html>
