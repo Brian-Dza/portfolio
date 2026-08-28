@@ -73,36 +73,3 @@ const t = {
   </header>
 </div>
 
-<script is:inline>
-  const themeToggle = document.getElementById('theme-toggle');
-  themeToggle?.addEventListener('click', () => {
-    document.documentElement.classList.toggle('dark');
-    if (document.documentElement.classList.contains('dark')) {
-      localStorage.theme = 'dark';
-    } else {
-      localStorage.theme = 'light';
-    }
-  });
-
-  const langToggle = document.getElementById('lang-toggle');
-  langToggle?.addEventListener('click', () => {
-    if (window.location.pathname.startsWith('/en')) {
-      window.location.href = '/';
-    } else {
-      window.location.href = '/en';
-    }
-  });
-
-  const copyEmailNav = document.getElementById('copy-email-nav');
-  copyEmailNav?.addEventListener('click', async () => {
-    const msg = copyEmailNav.getAttribute('data-msg') || 'Copiado';
-    try {
-      await navigator.clipboard.writeText('brianzetina07@gmail.com');
-      // @ts-ignore
-      if(window.showToast) window.showToast(msg);
-    } catch (e) {
-      // @ts-ignore
-      if(window.showToast) window.showToast('brianzetina07@gmail.com');
-    }
-  });
-</script>
