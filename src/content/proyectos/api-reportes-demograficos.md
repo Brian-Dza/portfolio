@@ -1,8 +1,9 @@
 ---
 title: "API RESTful - Procesamiento Demográfico y Reportes PDF"
 description: "Desarrollo de un backend para la gestión, normalización y procesamiento de datos demográficos con generación automatizada de reportes en PDF."
-techStack: ["Python", "FastAPI", "SQLite"]
+techStack: ["Python", "FastAPI", "SQLite", "ReportLab"]
 date: 2026-07-01
+repoUrl: "https://github.com/Brian-Dza/Reportes-FastApi"
 ---
 
 ## Arquitectura del Proyecto

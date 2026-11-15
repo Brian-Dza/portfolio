@@ -1,0 +1,640 @@
+---
+import Header from './Header.astro';
+import Contact from './Contact.astro';
+import '../styles/global.css';
+import { getCollection, render } from 'astro:content';
+
+interface Props {
+  lang: 'es' | 'en';
+}
+
+const { lang } = Astro.props;
+
+const copy = {
+  es: {
+    siteTitle: 'Brian Daniel Zetina Arias — Ingeniería Backend & Software',
+    siteDescription:
+      'Portafolio de Brian Daniel Zetina Arias. Ingeniero en Desarrollo y Gestión de Software enfocado en backend con Python, FastAPI y SQLite. Playa del Carmen, Quintana Roo, México.',
+    ogLocale: 'es_MX',
+    ogAlt: 'Portafolio de Brian Daniel Zetina Arias — Ingeniero Backend',
+    dateline: 'Playa del Carmen, MX · Disponible para roles Backend',
+    roleTitle: 'Ingeniero en Desarrollo de Software · Backend',
+    heroLead:
+      'Diseño y construyo servicios RESTful con Python y FastAPI, modelado relacional normalizado en SQLite y generación automatizada de documentos. Egresado de la Universidad Tecnológica de la Riviera Maya (UTRM).',
+    ctaProjects: 'Ver proyectos',
+    ctaCv: 'Descargar CV (PDF)',
+    specFocusLabel: 'Enfoque',
+    specFocusVal: 'APIs RESTful, contratos tipados y reportes PDF',
+    specStackLabel: 'Stack base',
+    specStackVal: 'Python · FastAPI · Pydantic · SQLite',
+    specEduLabel: 'Formación',
+    specEduVal: 'Ing. en Desarrollo y Gestión de Software (UTRM)',
+    aboutTitle: 'Sobre mí',
+    aboutMeta: 'Español nativo · Inglés técnico (B1)',
+    aboutP1:
+      'Soy Ingeniero en Desarrollo y Gestión de Software por la Universidad Tecnológica de la Riviera Maya. Mi interés principal está del lado del servidor: traducir reglas de negocio reales en endpoints predecibles, esquemas de datos íntegros y código fácil de mantener.',
+    aboutP2:
+      'En mi experiencia dentro del sector público desarrollé servicios para sustituir capturas y formatos manuales por flujos estructurados en Python y SQLite, cuidando que la validación de entrada y la generación de reportes funcionaran de manera confiable desde el primer día.',
+    aboutP3:
+      'Busco integrarme a un equipo de ingeniería donde pueda aportar criterio en modelado relacional y desarrollo de APIs, mientras sigo creciendo en arquitecturas distribuidas y pruebas automatizadas.',
+    principlesHeading: 'Criterios de trabajo',
+    principles: [
+      {
+        num: '01',
+        title: 'Datos antes que código',
+        body: 'Normalización relacional (1FN–3FN) y llaves foráneas explícitas para evitar duplicidad e inconsistencias desde el esquema.',
+      },
+      {
+        num: '02',
+        title: 'Contratos explícitos',
+        body: 'Validación estricta de entrada y salida con Pydantic y tipado en Python para detectar errores en la frontera de la API.',
+      },
+      {
+        num: '03',
+        title: 'Separación de capas',
+        body: 'Rutas, esquemas, consultas y generación de documentos desacoplados para facilitar cambios sin efectos colaterales.',
+      },
+      {
+        num: '04',
+        title: 'Documentación sincronizada',
+        body: 'Especificaciones OpenAPI generadas directamente desde las definiciones del servicio para mantener clientes y pruebas al día.',
+      },
+    ],
+    skillsTitle: 'Habilidades técnicas',
+    skillsNote: 'Herramientas y fundamentos aplicados en proyectos reales.',
+    skills: [
+      {
+        area: 'Backend & APIs',
+        summary: 'Diseño de endpoints REST, inyección de dependencias, validación de esquemas y compilación dinámica de reportes.',
+        items: 'Python 3 · FastAPI · Pydantic · REST · ReportLab (PDF)',
+      },
+      {
+        area: 'Persistencia & SQL',
+        summary: 'Modelado entidad-relación, normalización hasta tercera forma normal, integridad referencial y consultas SQL.',
+        items: 'SQLite · SQL (DDL / DML) · Modelado E-R · Normalización 3FN',
+      },
+      {
+        area: 'Entorno & Pruebas',
+        summary: 'Control de versiones con Git, entornos virtuales en Linux, inspección de peticiones HTTP y documentación interactiva.',
+        items: 'Git · GitHub · Linux / Bash · Postman · cURL · OpenAPI',
+      },
+      {
+        area: 'Diseño de Software',
+        summary: 'Levantamiento de requerimientos, organización modular por responsabilidades y documentación técnica clara.',
+        items: 'Arquitectura en capas · Especificación funcional · Diagramación',
+      },
+    ],
+    projectsTitle: 'Proyectos seleccionados',
+    projectsNote: 'Casos prácticos de desarrollo backend y estructuración de sistemas.',
+    repoLinkLabel: 'Ver código en GitHub',
+    expTitle: 'Trayectoria y formación',
+    expNote: 'Experiencia práctica en el sector público y formación universitaria.',
+    timeline: [
+      {
+        period: 'May — Jul 2026',
+        role: 'Desarrollador Backend (Estadía Profesional)',
+        org: 'Instituto de la Juventud del Municipio de Solidaridad',
+        desc: 'Diseño e implementación de una API RESTful para capturar, normalizar y procesar registros demográficos municipales, automatizando la emisión de reportes oficiales en PDF.',
+        stack: 'Python · FastAPI · SQLite · ReportLab',
+      },
+      {
+        period: 'Feb 2026',
+        role: 'Diseño y Documentación de Plataforma Web',
+        org: 'Proyecto ByMe FixIt — Gestión de Incidentes',
+        desc: 'Estructuración funcional de una plataforma de seguimiento de mantenimiento preventivo y correctivo, incluyendo modelo de negocio Canvas y especificaciones del sistema.',
+        stack: 'Arquitectura Web · Documentación Técnica · Modelo Canvas',
+      },
+      {
+        period: 'Último cuatrimestre',
+        role: 'Ingeniería en Desarrollo y Gestión de Software',
+        org: 'Universidad Tecnológica de la Riviera Maya (UTRM)',
+        desc: 'Formación superior en arquitectura de software, aseguramiento de calidad, gestión de proyectos tecnológicos y estadía profesional.',
+        stack: '',
+      },
+      {
+        period: 'Graduado',
+        role: 'T.S.U. en Desarrollo de Software Multiplataforma',
+        org: 'Universidad Tecnológica de la Riviera Maya (UTRM)',
+        desc: 'Bases sólidas en programación orientada a objetos, estructuras de datos, diseño relacional de bases de datos y desarrollo de aplicaciones web.',
+        stack: '',
+      },
+    ],
+    footerText: 'Brian Daniel Zetina Arias · Playa del Carmen, Quintana Roo, México.',
+  },
+  en: {
+    siteTitle: 'Brian Daniel Zetina Arias — Backend Software Engineer',
+    siteDescription:
+      'Portfolio of Brian Daniel Zetina Arias. Software Development and Management Engineer focused on backend systems with Python, FastAPI, and SQLite. Based in Playa del Carmen, Mexico.',
+    ogLocale: 'en_US',
+    ogAlt: 'Portfolio of Brian Daniel Zetina Arias — Backend Engineer',
+    dateline: 'Playa del Carmen, MX · Available for Backend roles',
+    roleTitle: 'Software Development Engineer · Backend',
+    heroLead:
+      'I design and build RESTful services with Python and FastAPI, normalized relational schemas in SQLite, and automated PDF reporting pipelines. Graduate of Universidad Tecnológica de la Riviera Maya (UTRM).',
+    ctaProjects: 'View projects',
+    ctaCv: 'Download CV (PDF)',
+    specFocusLabel: 'Core focus',
+    specFocusVal: 'RESTful APIs, typed contracts & PDF reporting',
+    specStackLabel: 'Primary stack',
+    specStackVal: 'Python · FastAPI · Pydantic · SQLite',
+    specEduLabel: 'Education',
+    specEduVal: 'B.S. in Software Development & Management (UTRM)',
+    aboutTitle: 'About',
+    aboutMeta: 'Native Spanish · B1 Technical English',
+    aboutP1:
+      'I hold a degree in Software Development and Management Engineering from Universidad Tecnológica de la Riviera Maya. My work centers on server-side engineering: turning real operational workflows into predictable endpoints, sound relational schemas, and maintainable code.',
+    aboutP2:
+      'During my work in the municipal public sector, I built backend services to replace manual spreadsheets and paper forms with structured Python and SQLite pipelines, focusing on strict input validation and reliable document generation.',
+    aboutP3:
+      'I am looking to join an engineering team where I can contribute strong fundamentals in data modeling and API design while continuing to grow in scalable backend architectures and automated testing.',
+    principlesHeading: 'Engineering approach',
+    principles: [
+      {
+        num: '01',
+        title: 'Schema-first modeling',
+        body: 'Relational normalization (1NF–3NF) and explicit foreign-key constraints to prevent duplication and data anomalies early.',
+      },
+      {
+        num: '02',
+        title: 'Strict API contracts',
+        body: 'Input and response validation through Pydantic schemas and Python type hints to catch invalid payloads at the boundary.',
+      },
+      {
+        num: '03',
+        title: 'Layered separation',
+        body: 'Decoupling routing, validation schemas, SQL persistence, and report generation so modules stay straightforward to evolve.',
+      },
+      {
+        num: '04',
+        title: 'Synchronized docs',
+        body: 'OpenAPI specifications generated directly from route definitions so interactive docs never drift from implementation.',
+      },
+    ],
+    skillsTitle: 'Technical stack',
+    skillsNote: 'Core tools and engineering fundamentals applied in practice.',
+    skills: [
+      {
+        area: 'Backend & APIs',
+        summary: 'REST endpoint design, dependency injection, static schema validation, and programmatic PDF document generation.',
+        items: 'Python 3 · FastAPI · Pydantic · REST · ReportLab (PDF)',
+      },
+      {
+        area: 'Persistence & SQL',
+        summary: 'Entity-relationship modeling, third-normal-form schema design, referential integrity, and structured SQL queries.',
+        items: 'SQLite · SQL (DDL / DML) · E-R Modeling · 3NF Normalization',
+      },
+      {
+        area: 'Environment & Tooling',
+        summary: 'Git version control, isolated Linux environments, HTTP endpoint testing, and interactive API specifications.',
+        items: 'Git · GitHub · Linux / Bash · Postman · cURL · OpenAPI',
+      },
+      {
+        area: 'Software Design',
+        summary: 'Requirements gathering, modular layered structure, system diagramming, and clear technical documentation.',
+        items: 'Layered Architecture · Functional Specs · System Diagrams',
+      },
+    ],
+    projectsTitle: 'Selected projects',
+    projectsNote: 'Practical backend services and system design work.',
+    repoLinkLabel: 'View source on GitHub',
+    expTitle: 'Experience & education',
+    expNote: 'Public-sector internship experience and university background.',
+    timeline: [
+      {
+        period: 'May — Jul 2026',
+        role: 'Backend Developer (Professional Internship)',
+        org: 'Youth Institute of the Municipality of Solidaridad',
+        desc: 'Designed and built a RESTful API to collect, normalize, and process municipal demographic records, automating official PDF report generation.',
+        stack: 'Python · FastAPI · SQLite · ReportLab',
+      },
+      {
+        period: 'Feb 2026',
+        role: 'Web Platform Design & Documentation',
+        org: 'ByMe FixIt — Incident Management Platform',
+        desc: 'Structured functional specifications, system architecture documentation, and the Business Model Canvas for a preventive and corrective maintenance platform.',
+        stack: 'Web Architecture · Technical Specs · Business Model Canvas',
+      },
+      {
+        period: 'Final term',
+        role: 'B.S. in Software Development & Management Engineering',
+        org: 'Universidad Tecnológica de la Riviera Maya (UTRM)',
+        desc: 'Advanced coursework in software architecture, quality assurance, software project management, and completion of professional internship.',
+        stack: '',
+      },
+      {
+        period: 'Graduated',
+        role: 'Associate Degree in Multiplatform Software Development',
+        org: 'Universidad Tecnológica de la Riviera Maya (UTRM)',
+        desc: 'Foundational training in object-oriented programming, data structures, relational database normalization, and web development.',
+        stack: '',
+      },
+    ],
+    footerText: 'Brian Daniel Zetina Arias · Playa del Carmen, Quintana Roo, Mexico.',
+  },
+}[lang];
+
+const siteUrl = Astro.site ?? 'https://brian-backend.dev';
+const canonicalURL = new URL(Astro.url.pathname, siteUrl).href;
+const socialImageURL = new URL('/og-image.png', siteUrl).href;
+
+const proyectosAll = await getCollection('proyectos');
+const proyectos = proyectosAll.filter((p) =>
+  lang === 'en' ? p.id.endsWith('-en') : !p.id.endsWith('-en')
+);
+proyectos.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <script is:inline>
+      try {
+        const legacy = localStorage.getItem('theme');
+        if (legacy && !localStorage.getItem('color-scheme')) {
+          if (legacy === 'light' || legacy === 'dark') {
+            localStorage.setItem('color-scheme', legacy);
+          }
+          localStorage.removeItem('theme');
+        }
+        const stored = localStorage.getItem('color-scheme');
+        if (stored === 'light' || stored === 'dark') {
+          const meta = document.querySelector('meta[name="color-scheme"]');
+          if (meta) meta.content = stored;
+        }
+      } catch {}
+    </script>
+
+    <title>{copy.siteTitle}</title>
+    <meta name="title" content={copy.siteTitle} />
+    <meta name="description" content={copy.siteDescription} />
+    <meta name="author" content="Brian Daniel Zetina Arias" />
+    <meta name="robots" content="index, follow" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f4ef" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141413" />
+    <link rel="canonical" href={canonicalURL} />
+
+    <!-- Tipografía Editorial: IBM Plex Sans & IBM Plex Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={copy.siteTitle} />
+    <meta property="og:description" content={copy.siteDescription} />
+    <meta property="og:image" content={socialImageURL} />
+    <meta property="og:image:alt" content={copy.ogAlt} />
+    <meta property="og:locale" content={copy.ogLocale} />
+    <meta property="og:site_name" content="Brian Zetina Portfolio" />
+
+    <!-- Twitter Cards -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content={canonicalURL} />
+    <meta property="twitter:title" content={copy.siteTitle} />
+    <meta property="twitter:description" content={copy.siteDescription} />
+    <meta property="twitter:image" content={socialImageURL} />
+  </head>
+
+  <body class="antialiased min-h-screen flex flex-col">
+    <Header lang={lang} />
+
+    <main class="flex-1 max-w-5xl w-full mx-auto px-5 sm:px-8">
+      <!-- Hero Editorial -->
+      <section class="pt-12 pb-14 md:pt-20 md:pb-16 border-b border-hairline">
+        <p class="inline-flex items-center gap-2.5 font-mono text-xs text-muted mb-5">
+          <span class="w-2 h-2 rounded-full bg-status shrink-0" aria-hidden="true"></span>
+          <span>{copy.dateline}</span>
+        </p>
+
+        <h1 class="display-heading font-semibold text-ink mb-3">
+          Brian Daniel Zetina Arias
+        </h1>
+
+        <p class="text-base sm:text-lg font-medium text-accent mb-5">
+          {copy.roleTitle}
+        </p>
+
+        <p class="text-body text-base sm:text-lg leading-relaxed max-w-[60ch] mb-8">
+          {copy.heroLead}
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+          <a
+            href="#proyectos"
+            class="btn-primary inline-flex items-center justify-center gap-2 min-h-10 px-5 py-2 rounded-md font-medium text-sm"
+          >
+            <span>{copy.ctaProjects}</span>
+            <span aria-hidden="true">↓</span>
+          </a>
+
+          <a
+            href="/CV-Brian-Zetina.pdf"
+            download="CV-Brian-Zetina.pdf"
+            target="_blank"
+            class="btn-secondary inline-flex items-center justify-center gap-2 min-h-10 px-4 py-2 rounded-md font-medium text-sm"
+          >
+            <span>{copy.ctaCv}</span>
+          </a>
+
+          <div class="flex items-center gap-4 sm:ms-2 pt-1 sm:pt-0 text-sm font-mono text-muted">
+            <a
+              href="https://github.com/Brian-Dza"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hover:text-ink underline decoration-hairline hover:decoration-accent underline-offset-4 transition-colors"
+            >
+              GitHub ↗
+            </a>
+            <a
+              href="https://www.linkedin.com/in/brian-zetina-445657317/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hover:text-ink underline decoration-hairline hover:decoration-accent underline-offset-4 transition-colors"
+            >
+              LinkedIn ↗
+            </a>
+          </div>
+        </div>
+
+        <!-- Franja de Síntesis Técnica (sin tarjetas redundantes) -->
+        <dl class="mt-12 pt-7 border-t border-hairline grid grid-cols-1 sm:grid-cols-3 gap-6">
+          <div>
+            <dt class="font-mono text-xs text-muted mb-1">{copy.specFocusLabel}</dt>
+            <dd class="text-sm font-medium text-ink">{copy.specFocusVal}</dd>
+          </div>
+          <div>
+            <dt class="font-mono text-xs text-muted mb-1">{copy.specStackLabel}</dt>
+            <dd class="text-sm font-mono text-ink">{copy.specStackVal}</dd>
+          </div>
+          <div>
+            <dt class="font-mono text-xs text-muted mb-1">{copy.specEduLabel}</dt>
+            <dd class="text-sm font-medium text-ink">{copy.specEduVal}</dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- 01. Sobre mí -->
+      <section id="sobre-mi" class="py-14 md:py-20 border-b border-hairline scroll-mt-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <div class="lg:col-span-4">
+            <span class="block font-mono text-xs text-accent mb-2">01</span>
+            <h2 class="section-heading font-semibold text-ink mb-2">{copy.aboutTitle}</h2>
+            <p class="font-mono text-xs text-muted">{copy.aboutMeta}</p>
+          </div>
+
+          <div class="lg:col-span-8">
+            <div class="space-y-4 text-body text-base leading-relaxed max-w-[62ch]">
+              <p>{copy.aboutP1}</p>
+              <p>{copy.aboutP2}</p>
+              <p>{copy.aboutP3}</p>
+            </div>
+
+            <div class="mt-10 pt-8 border-t border-hairline">
+              <h3 class="font-mono text-xs text-muted mb-6">{copy.principlesHeading}</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6">
+                {copy.principles.map((item) => (
+                  <div>
+                    <p class="text-sm font-semibold text-ink mb-1 flex items-baseline gap-2">
+                      <span class="font-mono text-xs text-accent">{item.num}.</span>
+                      <span>{item.title}</span>
+                    </p>
+                    <p class="text-sm text-body leading-relaxed">{item.body}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02. Habilidades Técnicas -->
+      <section id="habilidades" class="py-14 md:py-20 border-b border-hairline scroll-mt-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <div class="lg:col-span-4">
+            <span class="block font-mono text-xs text-accent mb-2">02</span>
+            <h2 class="section-heading font-semibold text-ink mb-2">{copy.skillsTitle}</h2>
+            <p class="text-sm text-muted max-w-[32ch]">{copy.skillsNote}</p>
+          </div>
+
+          <div class="lg:col-span-8 divide-y divide-hairline border-y border-hairline">
+            {copy.skills.map((group) => (
+              <div class="py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline">
+                <h3 class="sm:col-span-4 text-sm font-semibold text-ink">
+                  {group.area}
+                </h3>
+                <div class="sm:col-span-8 space-y-2">
+                  <p class="text-sm text-body leading-relaxed">{group.summary}</p>
+                  <p class="font-mono text-xs text-muted">{group.items}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- 03. Proyectos Seleccionados -->
+      <section id="proyectos" class="py-14 md:py-20 border-b border-hairline scroll-mt-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <div class="lg:col-span-4">
+            <span class="block font-mono text-xs text-accent mb-2">03</span>
+            <h2 class="section-heading font-semibold text-ink mb-2">{copy.projectsTitle}</h2>
+            <p class="text-sm text-muted max-w-[32ch]">{copy.projectsNote}</p>
+          </div>
+
+          <div class="lg:col-span-8 space-y-8">
+            {proyectos.map(async (proyecto) => {
+              const { Content } = await render(proyecto);
+              const yearMonth = proyecto.data.date.toISOString().slice(0, 7);
+
+              return (
+                <article
+                  class="rounded-lg bg-surface border border-hairline p-6 sm:p-8"
+                  aria-labelledby={`project-${proyecto.id}`}
+                >
+                  <header class="pb-5 mb-5 border-b border-hairline">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5 font-mono text-xs text-muted">
+                      <time datetime={proyecto.data.date.toISOString().split('T')[0]}>
+                        {yearMonth}
+                      </time>
+                      <span>{proyecto.data.techStack.join(' · ')}</span>
+                    </div>
+
+                    <h3
+                      id={`project-${proyecto.id}`}
+                      class="text-lg sm:text-xl font-semibold text-ink tracking-tight mb-2"
+                    >
+                      {proyecto.data.title}
+                    </h3>
+
+                    <p class="text-body text-sm sm:text-base leading-relaxed max-w-[62ch]">
+                      {proyecto.data.description}
+                    </p>
+
+                    {proyecto.data.repoUrl && (
+                      <div class="mt-4">
+                        <a
+                          href={proyecto.data.repoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-accent hover:text-accent-hover underline underline-offset-4 transition-colors"
+                        >
+                          <span>{copy.repoLinkLabel}</span>
+                          <span aria-hidden="true">↗</span>
+                        </a>
+                      </div>
+                    )}
+                  </header>
+
+                  <div class="project-prose">
+                    <Content />
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <!-- 04. Trayectoria y Educación -->
+      <section id="experiencia" class="py-14 md:py-20 border-b border-hairline scroll-mt-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <div class="lg:col-span-4">
+            <span class="block font-mono text-xs text-accent mb-2">04</span>
+            <h2 class="section-heading font-semibold text-ink mb-2">{copy.expTitle}</h2>
+            <p class="text-sm text-muted max-w-[32ch]">{copy.expNote}</p>
+          </div>
+
+          <div class="lg:col-span-8 divide-y divide-hairline border-y border-hairline">
+            {copy.timeline.map((entry) => (
+              <div class="py-6 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline">
+                <p class="sm:col-span-4 font-mono text-xs text-muted">
+                  {entry.period}
+                </p>
+                <div class="sm:col-span-8">
+                  <h3 class="text-base font-semibold text-ink">{entry.role}</h3>
+                  <p class="text-sm font-medium text-accent mt-0.5">{entry.org}</p>
+                  <p class="text-sm text-body leading-relaxed mt-2 max-w-[58ch]">
+                    {entry.desc}
+                  </p>
+                  {entry.stack && (
+                    <p class="font-mono text-xs text-muted mt-2.5">{entry.stack}</p>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- 05. Contacto -->
+      <Contact lang={lang} />
+    </main>
+
+    <footer class="border-t border-hairline py-8 mt-4">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs font-mono text-muted">
+        <p>© {new Date().getFullYear()} {copy.footerText}</p>
+        <p>Python · FastAPI · SQLite</p>
+      </div>
+    </footer>
+
+    <!-- Notificación Accesible (sin emojis ni azul saturado) -->
+    <div
+      id="toast"
+      role="status"
+      aria-live="polite"
+      class="fixed bottom-5 right-5 z-50 translate-y-16 opacity-0 transition-all duration-200 pointer-events-none"
+    >
+      <div class="px-4 py-2.5 rounded-md bg-surface border border-control text-ink text-xs font-mono shadow-lg flex items-center gap-2.5 max-w-sm">
+        <svg id="toast-icon-ok" class="w-4 h-4 text-status shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+        </svg>
+        <svg id="toast-icon-err" class="w-4 h-4 text-danger shrink-0 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v3.75m0 3.75h.008v.008H12v-.008zm9-.75a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <span id="toast-message"></span>
+      </div>
+    </div>
+
+    <script>
+      const toast = document.getElementById('toast');
+      const toastMessage = document.getElementById('toast-message');
+      const iconOk = document.getElementById('toast-icon-ok');
+      const iconErr = document.getElementById('toast-icon-err');
+      let toastTimer: number | undefined;
+
+      function showToast(message: string, variant: 'success' | 'error' = 'success') {
+        if (!toast || !toastMessage) return;
+        toastMessage.textContent = message;
+
+        if (variant === 'error') {
+          iconOk?.classList.add('hidden');
+          iconErr?.classList.remove('hidden');
+        } else {
+          iconErr?.classList.add('hidden');
+          iconOk?.classList.remove('hidden');
+        }
+
+        toast.classList.remove('translate-y-16', 'opacity-0');
+        toast.classList.add('translate-y-0', 'opacity-100');
+
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(() => {
+          toast.classList.remove('translate-y-0', 'opacity-100');
+          toast.classList.add('translate-y-16', 'opacity-0');
+        }, 2800);
+      }
+
+      window.showToast = showToast;
+
+      // Control de esquema de color de dos estados sincronizado con <meta name="color-scheme">
+      const metaScheme = document.querySelector('meta[name="color-scheme"]') as HTMLMetaElement | null;
+      const themeToggle = document.getElementById('theme-toggle');
+
+      function applyStoredScheme(value: string | null) {
+        if (!metaScheme) return;
+        metaScheme.content = value === 'light' || value === 'dark' ? value : 'light dark';
+      }
+
+      themeToggle?.addEventListener('click', () => {
+        const systemScheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        let stored: string | null = null;
+        try {
+          stored = localStorage.getItem('color-scheme');
+        } catch {}
+
+        const currentRendered = stored === 'light' || stored === 'dark' ? stored : systemScheme;
+        const target = currentRendered === 'dark' ? 'light' : 'dark';
+
+        if (target !== systemScheme) {
+          try {
+            localStorage.setItem('color-scheme', target);
+          } catch {}
+          applyStoredScheme(target);
+        } else {
+          try {
+            localStorage.removeItem('color-scheme');
+          } catch {}
+          applyStoredScheme(null);
+        }
+      });
+
+      window.addEventListener('storage', (event) => {
+        if (event.key === 'color-scheme') {
+          applyStoredScheme(event.newValue);
+        }
+      });
+    </script>
+  </body>
+</html>
