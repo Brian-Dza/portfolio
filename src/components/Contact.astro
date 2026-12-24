@@ -6,63 +6,63 @@ const { lang } = Astro.props;
 
 const t = {
   es: {
-    index: '05',
+    index: '04',
     title: 'Contacto',
-    desc: 'Disponible para vacantes de ingeniería backend, colaboraciones técnicas o conversaciones sobre desarrollo de software.',
+    desc: 'Abierto a oportunidades en desarrollo de software, proyectos web y colaboraciones. Si quieres conversar sobre un rol o una idea, escríbeme.',
     directLabel: 'Correo directo',
-    copyBtn: 'Copiar dirección',
+    copyBtn: 'Copiar',
     copiedMsg: 'Correo copiado: brianzetina07@gmail.com',
-    profilesLabel: 'Perfiles profesionales',
+    profilesLabel: 'Redes profesionales',
     nameLabel: 'Nombre o empresa',
     namePlaceholder: 'Tu nombre o equipo',
     emailLabel: 'Correo electrónico',
     emailPlaceholder: 'nombre@empresa.com',
     msgLabel: 'Mensaje',
-    msgPlaceholder: 'Cuéntame brevemente sobre el rol o proyecto...',
+    msgPlaceholder: 'Cuéntame brevemente en qué te puedo ayudar...',
     sendBtn: 'Enviar mensaje',
     sending: 'Enviando...',
     success: 'Mensaje enviado correctamente.',
     errSend: 'No se pudo enviar el mensaje. Escríbeme por correo directo.',
     errConn: 'Error de red al enviar el formulario.',
-    errId: 'Formulario pendiente de vincular con Formspree. Usa el correo directo.',
+    errId: 'El formulario aún no tiene un endpoint activo. Usa el correo directo.',
   },
   en: {
-    index: '05',
+    index: '04',
     title: 'Contact',
-    desc: 'Open to backend engineering roles, technical collaborations, or conversations about software development.',
+    desc: 'Open to software development opportunities, web projects, and collaborations. Feel free to reach out if you would like to discuss a role or idea.',
     directLabel: 'Direct email',
-    copyBtn: 'Copy address',
+    copyBtn: 'Copy',
     copiedMsg: 'Email copied: brianzetina07@gmail.com',
-    profilesLabel: 'Professional profiles',
+    profilesLabel: 'Professional links',
     nameLabel: 'Name or company',
     namePlaceholder: 'Your name or team',
     emailLabel: 'Email address',
     emailPlaceholder: 'name@company.com',
     msgLabel: 'Message',
-    msgPlaceholder: 'Tell me briefly about the role or project...',
+    msgPlaceholder: 'Tell me briefly how I can help...',
     sendBtn: 'Send message',
     sending: 'Sending...',
     success: 'Message sent successfully.',
     errSend: 'Could not send message. Please reach out via direct email.',
     errConn: 'Network error while submitting the form.',
-    errId: 'Formspree ID not configured yet. Please use direct email.',
+    errId: 'The contact form endpoint is not configured yet. Please use direct email.',
   },
 }[lang];
 ---
 
-<section id="contacto" class="py-14 md:py-20 scroll-mt-20">
-  <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-    <!-- Columna Editorial Izquierda -->
+<section id="contacto" class="py-16 lg:py-20 scroll-mt-20">
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+    <!-- Left Column -->
     <div class="lg:col-span-5 space-y-6">
       <div>
         <span class="block font-mono text-xs text-accent mb-2">{t.index}</span>
         <h2 class="section-heading font-semibold text-ink mb-3">{t.title}</h2>
-        <p class="text-body text-sm sm:text-base max-w-[46ch]">
+        <p class="text-body text-sm sm:text-base leading-relaxed max-w-[46ch]">
           {t.desc}
         </p>
       </div>
 
-      <div class="pt-4 border-t border-hairline space-y-3">
+      <div class="pt-5 border-t border-hairline space-y-3">
         <p class="font-mono text-xs text-muted">{t.directLabel}</p>
         <div class="flex flex-wrap items-center gap-3">
           <a
@@ -85,97 +85,98 @@ const t = {
         </div>
       </div>
 
-      <div class="pt-4 border-t border-hairline space-y-2.5">
+      <div class="pt-5 border-t border-hairline space-y-2.5">
         <p class="font-mono text-xs text-muted">{t.profilesLabel}</p>
-        <ul class="space-y-2 list-none p-0 m-0 text-sm">
-          <li>
-            <a
-              href="https://github.com/Brian-Dza"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 text-ink hover:text-accent transition-colors group"
-            >
-              <span class="font-medium">GitHub</span>
-              <span class="font-mono text-xs text-muted group-hover:text-accent transition-colors">/Brian-Dza ↗</span>
-            </a>
-          </li>
-          <li>
-            <a
-              href="https://www.linkedin.com/in/brian-zetina-445657317/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 text-ink hover:text-accent transition-colors group"
-            >
-              <span class="font-medium">LinkedIn</span>
-              <span class="font-mono text-xs text-muted group-hover:text-accent transition-colors">/in/brian-zetina ↗</span>
-            </a>
-          </li>
-        </ul>
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
+          <a
+            href="https://github.com/Brian-Dza"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 text-ink hover:text-accent transition-colors group"
+          >
+            <span class="font-medium">GitHub</span>
+            <span class="font-mono text-xs text-muted group-hover:text-accent transition-colors">/Brian-Dza ↗</span>
+          </a>
+          <a
+            href="https://www.linkedin.com/in/brian-zetina-445657317/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 text-ink hover:text-accent transition-colors group"
+          >
+            <span class="font-medium">LinkedIn</span>
+            <span class="font-mono text-xs text-muted group-hover:text-accent transition-colors">/in/brian-zetina ↗</span>
+          </a>
+        </div>
       </div>
     </div>
 
-    <!-- Formulario Táctil -->
+    <!-- Right Column: Form -->
     <div class="lg:col-span-7">
       <form
         id="contact-form"
-        class="p-6 sm:p-8 rounded-lg bg-surface border border-hairline space-y-5"
+        class="surface-card p-6 sm:p-8 rounded-xl space-y-5"
         action="https://formspree.io/f/TU_ID_AQUI"
         method="POST"
         data-msg-sending={t.sending}
+        data-msg-send={t.sendBtn}
         data-msg-success={t.success}
         data-msg-errsend={t.errSend}
         data-msg-errconn={t.errConn}
         data-msg-errid={t.errId}
       >
-        <input type="text" name="_gotcha" class="hidden" tabindex="-1" autocomplete="off" />
+        <input type="text" name="_gotcha" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label for="name" class="block text-sm font-medium text-ink mb-1.5">{t.nameLabel}</label>
+            <label for="contact-name" class="block text-sm font-medium text-ink mb-1.5">{t.nameLabel}</label>
             <input
               type="text"
-              id="name"
+              id="contact-name"
               name="name"
               autocomplete="name"
+              maxlength="100"
               required
               placeholder={t.namePlaceholder}
-              class="w-full min-h-10 px-3 py-2 rounded-md bg-canvas border border-control text-ink placeholder:text-muted text-sm transition-colors"
+              class="w-full min-h-10 px-3.5 py-2 rounded-md bg-canvas border border-control text-ink placeholder:text-muted text-sm transition-colors"
             />
           </div>
 
           <div>
-            <label for="email" class="block text-sm font-medium text-ink mb-1.5">{t.emailLabel}</label>
+            <label for="contact-email" class="block text-sm font-medium text-ink mb-1.5">{t.emailLabel}</label>
             <input
               type="email"
-              id="email"
+              id="contact-email"
               name="email"
               autocomplete="email"
+              maxlength="254"
               required
               placeholder={t.emailPlaceholder}
-              class="w-full min-h-10 px-3 py-2 rounded-md bg-canvas border border-control text-ink placeholder:text-muted text-sm transition-colors"
+              class="w-full min-h-10 px-3.5 py-2 rounded-md bg-canvas border border-control text-ink placeholder:text-muted text-sm transition-colors"
             />
           </div>
         </div>
 
         <div>
-          <label for="message" class="block text-sm font-medium text-ink mb-1.5">{t.msgLabel}</label>
+          <label for="contact-message" class="block text-sm font-medium text-ink mb-1.5">{t.msgLabel}</label>
           <textarea
-            id="message"
+            id="contact-message"
             name="message"
             rows="4"
+            maxlength="2000"
             required
             placeholder={t.msgPlaceholder}
-            class="w-full px-3 py-2.5 rounded-md bg-canvas border border-control text-ink placeholder:text-muted text-sm transition-colors resize-y min-h-28"
+            class="w-full px-3.5 py-2.5 rounded-md bg-canvas border border-control text-ink placeholder:text-muted text-sm transition-colors resize-y min-h-28"
           ></textarea>
         </div>
 
         <div class="pt-1">
           <button
+            id="contact-submit"
             type="submit"
             class="btn-primary inline-flex items-center justify-center gap-2 min-h-10 px-5 py-2.5 rounded-md font-medium text-sm cursor-pointer"
           >
-            <span>{t.sendBtn}</span>
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <span id="contact-submit-label">{t.sendBtn}</span>
+            <svg id="contact-submit-icon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M14 5l7 7m0 0l-7 7m7-7H3" />
             </svg>
           </button>
@@ -184,65 +185,3 @@ const t = {
     </div>
   </div>
 </section>
-
-<script>
-  const contactForm = document.getElementById('contact-form') as HTMLFormElement | null;
-
-  contactForm?.addEventListener('submit', async (e) => {
-    e.preventDefault();
-
-    const actionUrl = contactForm.getAttribute('action');
-    const errId = contactForm.getAttribute('data-msg-errid') || '';
-
-    if (!actionUrl || actionUrl.includes('TU_ID_AQUI')) {
-      window.showToast?.(errId, 'error');
-      return;
-    }
-
-    const formData = new FormData(contactForm);
-    const submitBtn = contactForm.querySelector('button[type="submit"]');
-    const originalBtnHTML = submitBtn ? submitBtn.innerHTML : '';
-    const msgSending = contactForm.getAttribute('data-msg-sending') || 'Enviando...';
-    const msgSuccess = contactForm.getAttribute('data-msg-success') || 'Enviado';
-    const msgErrSend = contactForm.getAttribute('data-msg-errsend') || 'Error';
-    const msgErrConn = contactForm.getAttribute('data-msg-errconn') || 'Error';
-
-    if (submitBtn) {
-      submitBtn.innerHTML = `<span>${msgSending}</span>`;
-      submitBtn.setAttribute('disabled', 'true');
-    }
-
-    try {
-      const response = await fetch(actionUrl, {
-        method: 'POST',
-        body: formData,
-        headers: { Accept: 'application/json' },
-      });
-
-      if (response.ok) {
-        window.showToast?.(msgSuccess, 'success');
-        contactForm.reset();
-      } else {
-        window.showToast?.(msgErrSend, 'error');
-      }
-    } catch {
-      window.showToast?.(msgErrConn, 'error');
-    } finally {
-      if (submitBtn) {
-        submitBtn.innerHTML = originalBtnHTML;
-        submitBtn.removeAttribute('disabled');
-      }
-    }
-  });
-
-  const copyEmailBtn = document.getElementById('copy-email-btn');
-  copyEmailBtn?.addEventListener('click', async () => {
-    const msg = copyEmailBtn.getAttribute('data-msg') || 'brianzetina07@gmail.com';
-    try {
-      await navigator.clipboard.writeText('brianzetina07@gmail.com');
-      window.showToast?.(msg, 'success');
-    } catch {
-      window.showToast?.('brianzetina07@gmail.com', 'success');
-    }
-  });
-</script>

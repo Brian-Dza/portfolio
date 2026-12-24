@@ -1,8 +1,7 @@
 @import "tailwindcss";
-@plugin "@tailwindcss/typography";
 
 /* ==========================================================================
-   Design Tokens — Warm Editorial Engineering Palette
+   Design Tokens — Warm Editorial Landscape Palette
    Light: Uncoated warm paper (#f6f4ef) + deep carbon ink (#181715) + terracotta (#9e3f20)
    Dark:  Warm graphite (#141413) + bone parchment (#edeae2) + copper-ochre (#e28664)
    ========================================================================== */
@@ -14,32 +13,36 @@
   --paper-subtle: #ede9df;
   --ink-carbon: #181715;
   --ink-charcoal: #3a3833;
-  --ink-stone: #656159;
+  --ink-stone: #635f57;
   --clay-light: #9e3f20;
   --clay-light-hover: #823116;
   --sage-light: #2d6340;
   --danger-light: #b42318;
   --rule-light: #ded9ce;
-  --control-light: #857f74;
+  --control-light: #8a8377;
   --scroll-track-light: #ece8de;
   --scroll-thumb-light: #7c766b;
   --selection-bg-light: #ead0c5;
+  --shadow-light: 0 1px 2px rgba(24, 23, 21, 0.04), 0 8px 24px -12px rgba(24, 23, 21, 0.08);
+  --shadow-hover-light: 0 4px 10px rgba(24, 23, 21, 0.05), 0 14px 32px -12px rgba(24, 23, 21, 0.12);
 
   --graphite-canvas: #141413;
-  --graphite-elevated: #1b1a18;
-  --graphite-subtle: #242320;
+  --graphite-elevated: #1c1b19;
+  --graphite-subtle: #252421;
   --bone-primary: #edeae2;
-  --bone-body: #c6c1b7;
-  --bone-muted: #969085;
+  --bone-body: #c8c3b9;
+  --bone-muted: #989287;
   --clay-dark: #e28664;
   --clay-dark-hover: #eba083;
   --sage-dark: #7bb38a;
   --danger-dark: #f07568;
-  --rule-dark: #2c2a27;
-  --control-dark: #6e6960;
+  --rule-dark: #2d2b28;
+  --control-dark: #6f6a61;
   --scroll-track-dark: #1b1a18;
   --scroll-thumb-dark: #7d776d;
   --selection-bg-dark: #5c2c1b;
+  --shadow-dark: 0 1px 2px rgba(0, 0, 0, 0.25), 0 10px 28px -14px rgba(0, 0, 0, 0.45);
+  --shadow-hover-dark: 0 4px 12px rgba(0, 0, 0, 0.35), 0 18px 36px -14px rgba(0, 0, 0, 0.6);
 
   /* Tier 2: Semantic tokens — fallback defaults (light) */
   --bg-canvas: var(--paper-canvas);
@@ -58,6 +61,8 @@
   --scrollbar-thumb: var(--scroll-thumb-light);
   --selection-bg: var(--selection-bg-light);
   --selection-text: var(--ink-carbon);
+  --card-shadow: var(--shadow-light);
+  --card-shadow-hover: var(--shadow-hover-light);
 
   /* Fallback for browsers without light-dark() support */
   @media (prefers-color-scheme: dark) {
@@ -77,9 +82,11 @@
     --scrollbar-thumb: var(--scroll-thumb-dark);
     --selection-bg: var(--selection-bg-dark);
     --selection-text: var(--bone-primary);
+    --card-shadow: var(--shadow-dark);
+    --card-shadow-hover: var(--shadow-hover-dark);
   }
 
-  /* Reflect <meta name="color-scheme"> manual override in fallback tokens */
+  /* Reflect <meta name="color-scheme"> manual override */
   &:has(> head > meta[name="color-scheme"][content="dark"]) {
     color-scheme: dark;
     --bg-canvas: var(--graphite-canvas);
@@ -98,6 +105,8 @@
     --scrollbar-thumb: var(--scroll-thumb-dark);
     --selection-bg: var(--selection-bg-dark);
     --selection-text: var(--bone-primary);
+    --card-shadow: var(--shadow-dark);
+    --card-shadow-hover: var(--shadow-hover-dark);
   }
 
   &:has(> head > meta[name="color-scheme"][content="light"]) {
@@ -118,9 +127,10 @@
     --scrollbar-thumb: var(--scroll-thumb-light);
     --selection-bg: var(--selection-bg-light);
     --selection-text: var(--ink-carbon);
+    --card-shadow: var(--shadow-light);
+    --card-shadow-hover: var(--shadow-hover-light);
   }
 
-  /* Modern light-dark() resolution keyed directly off computed color-scheme */
   @supports (color: light-dark(white, black)) {
     --bg-canvas: light-dark(var(--paper-canvas), var(--graphite-canvas));
     --bg-elevated: light-dark(var(--paper-elevated), var(--graphite-elevated));
@@ -140,13 +150,11 @@
     --selection-text: light-dark(var(--ink-carbon), var(--bone-primary));
   }
 
-  /* Viewport-wide native UI theming */
   color-scheme: light dark;
   accent-color: var(--accent-fg);
   scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
 }
 
-/* Legacy scrollbar fallback for browsers without standard scrollbar-color */
 @supports not (scrollbar-color: auto) {
   ::-webkit-scrollbar {
     width: 12px;
@@ -176,12 +184,12 @@
   --color-hairline: var(--border-hairline);
   --color-control: var(--border-control);
 
-  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
 }
 
 /* ==========================================================================
-   Base Typography & Native UI Customization
+   Base Typography & Layout Surfaces
    ========================================================================== */
 
 html {
@@ -200,7 +208,7 @@ body {
   background-color: var(--bg-canvas);
   color: var(--text-body);
   font-family: var(--font-sans);
-  line-height: 1.6;
+  line-height: 1.65;
   text-align: start;
   overflow-wrap: break-word;
 }
@@ -211,7 +219,8 @@ body {
 }
 
 h1,
-h2 {
+h2,
+h3 {
   color: var(--text-primary);
   text-wrap: balance;
 }
@@ -222,15 +231,51 @@ li {
 }
 
 .display-heading {
-  font-size: clamp(2.125rem, 1.55rem + 2.4vw, 3.375rem);
-  line-height: 1.1;
-  letter-spacing: -0.025em;
+  font-size: clamp(2.25rem, 1.55rem + 2.6vw, 3.625rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
 }
 
 .section-heading {
-  font-size: clamp(1.375rem, 1.15rem + 0.85vw, 1.875rem);
-  line-height: 1.2;
-  letter-spacing: -0.02em;
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+}
+
+/* Surface cards with subtle editorial depth */
+.surface-card {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--card-shadow);
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.surface-card-interactive:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--card-shadow-hover);
+  border-color: var(--border-control);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .surface-card,
+  .surface-card-interactive:hover {
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Clean stack pills */
+.stack-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.625rem;
+  border-radius: 0.375rem;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.3;
+  color: var(--text-primary);
 }
 
 /* Accessible focus ring & post-interaction validity states */
@@ -244,7 +289,7 @@ textarea:user-invalid {
   border-color: var(--danger-fg);
 }
 
-/* Primary action button using :not(:disabled) to avoid overmatching */
+/* Primary & Secondary action buttons */
 .btn-primary {
   background-color: var(--text-primary);
   color: var(--bg-canvas);
@@ -254,6 +299,7 @@ textarea:user-invalid {
 
 .btn-primary:hover:not(:disabled) {
   opacity: 0.88;
+  transform: translateY(-1px);
 }
 
 .btn-primary:disabled {
@@ -265,11 +311,12 @@ textarea:user-invalid {
   background-color: var(--bg-elevated);
   color: var(--text-primary);
   border: 1px solid var(--border-control);
-  transition: background-color 150ms ease, border-color 150ms ease;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
 }
 
 .btn-secondary:hover:not(:disabled) {
   background-color: var(--bg-subtle);
+  transform: translateY(-1px);
 }
 
 /* ==========================================================================
@@ -302,58 +349,4 @@ textarea:user-invalid {
   .theme-action-light {
     display: inline-flex;
   }
-}
-
-/* ==========================================================================
-   Editorial Markdown Prose inside Featured Projects
-   ========================================================================== */
-
-.project-prose {
-  color: var(--text-body);
-  font-size: 0.9375rem;
-  line-height: 1.65;
-  max-width: 65ch;
-}
-
-.project-prose h2 {
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--text-primary);
-  margin-block: 1rem 0.375rem;
-  letter-spacing: -0.01em;
-}
-
-.project-prose h2:first-child {
-  margin-block-start: 0;
-}
-
-.project-prose h3 {
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: var(--text-primary);
-  margin-block: 0.875rem 0.25rem;
-}
-
-.project-prose p {
-  margin-block: 0 0.75rem;
-  color: var(--text-body);
-}
-
-.project-prose p:last-child {
-  margin-block-end: 0;
-}
-
-.project-prose strong {
-  color: var(--text-primary);
-  font-weight: 600;
-}
-
-.project-prose code {
-  font-family: var(--font-mono);
-  font-size: 0.85em;
-  background-color: var(--bg-subtle);
-  color: var(--text-primary);
-  padding-inline: 0.3rem;
-  padding-block: 0.1rem;
-  border-radius: 0.25rem;
 }
