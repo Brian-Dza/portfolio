@@ -9,7 +9,7 @@
   ];
 
   const root = document.documentElement;
-  let theme = 'formal';
+  let theme = 'deep-ocean';
   let mode = 'dark';
 
   try {
