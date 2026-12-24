@@ -46,13 +46,36 @@
     }, 2800);
   }
 
+  // Auto-update age dynamically every year from data-birth-date="YYYY-MM-DD"
+  function computeAge(isoDate) {
+    const parts = isoDate.split('-').map(Number);
+    if (parts.length !== 3 || parts.some(Number.isNaN)) return null;
+    const [birthYear, birthMonth, birthDay] = parts;
+    const now = new Date();
+    let age = now.getFullYear() - birthYear;
+    const monthDiff = now.getMonth() + 1 - birthMonth;
+    if (monthDiff < 0 || (monthDiff === 0 && now.getDate() < birthDay)) {
+      age -= 1;
+    }
+    return age;
+  }
+
+  document.querySelectorAll('[data-birth-date]').forEach((el) => {
+    const iso = el.getAttribute('data-birth-date');
+    if (!iso) return;
+    const age = computeAge(iso);
+    if (age !== null && age >= 0) {
+      el.textContent = String(age);
+    }
+  });
+
   // Sync browser theme-color meta tag
   function syncThemeColorMeta() {
     const theme = ALLOWED_THEMES.includes(root.dataset.theme || '')
       ? root.dataset.theme
-      : 'formal';
+      : 'deep-ocean';
     const mode = root.dataset.mode === 'light' ? 'light' : 'dark';
-    const color = THEME_COLORS[theme]?.[mode] || '#0f1115';
+    const color = THEME_COLORS[theme]?.[mode] || '#06131a';
     const metaThemeColor = document.querySelector('meta[name="theme-color"]');
     if (metaThemeColor) {
       metaThemeColor.setAttribute('content', color);
@@ -96,7 +119,7 @@
   }
 
   function applyVisualTheme(themeId, persist = true) {
-    const nextTheme = ALLOWED_THEMES.includes(themeId) ? themeId : 'formal';
+    const nextTheme = ALLOWED_THEMES.includes(themeId) ? themeId : 'deep-ocean';
     root.dataset.theme = nextTheme;
     updateThemeOptionsUI(nextTheme);
     syncThemeColorMeta();
@@ -120,7 +143,7 @@
   }
 
   // Initialize active UI state from current data-theme
-  updateThemeOptionsUI(root.dataset.theme || 'formal');
+  updateThemeOptionsUI(root.dataset.theme || 'deep-ocean');
   syncThemeColorMeta();
 
   switcherBtn?.addEventListener('click', (event) => {
@@ -131,7 +154,7 @@
 
   themeOptions.forEach((optionBtn) => {
     optionBtn.addEventListener('click', () => {
-      const selected = optionBtn.getAttribute('data-theme-option') || 'formal';
+      const selected = optionBtn.getAttribute('data-theme-option') || 'deep-ocean';
       applyVisualTheme(selected, true);
       setMenuOpen(false);
       switcherBtn?.focus();
@@ -175,7 +198,7 @@
     if (event.key === 'color-scheme') {
       applyColorMode(event.newValue || 'dark');
     } else if (event.key === 'portfolio-theme') {
-      applyVisualTheme(event.newValue || 'formal', false);
+      applyVisualTheme(event.newValue || 'deep-ocean', false);
     }
   });
 

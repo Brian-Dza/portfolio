@@ -1,5 +1,5 @@
 ---
-import { THEMES } from '../data/themes';
+import { DEFAULT_THEME_ID, THEMES } from '../data/themes';
 
 interface Props {
   lang: 'es' | 'en';
@@ -96,7 +96,7 @@ const t = {
               <button
                 type="button"
                 role="menuitemradio"
-                aria-checked={theme.id === 'formal' ? 'true' : 'false'}
+                aria-checked={theme.id === DEFAULT_THEME_ID ? 'true' : 'false'}
                 data-theme-option={theme.id}
                 class="theme-option w-full flex items-center justify-between gap-2.5 px-2.5 py-2 rounded-md text-left text-sm text-body hover:bg-subtle hover:text-ink transition-colors cursor-pointer"
               >
