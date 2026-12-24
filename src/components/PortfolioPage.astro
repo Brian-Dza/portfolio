@@ -1,6 +1,7 @@
 ---
 import Header from './Header.astro';
 import Contact from './Contact.astro';
+import TechIcon from './TechIcon.astro';
 import '../styles/global.css';
 import { getCollection } from 'astro:content';
 
@@ -45,36 +46,31 @@ const copy = {
     ],
     stackIndex: '01',
     stackTitle: 'Stack habitual',
-    stackSubtitle: 'Las tecnologías con las que diseño, construyo y publico mis proyectos día a día.',
     stackGroups: [
       {
         area: 'Frontend & UI',
-        desc: 'Interfaces responsivas, aplicaciones web modernas y experiencias instalables (PWA).',
         items: ['TypeScript', 'React', 'Tailwind CSS', 'Astro', 'Vite', 'HTML / CSS', 'PWA'],
       },
       {
         area: 'Backend & Servicios',
-        desc: 'Lógica de negocio, servicios web, validación de datos y automatización.',
         items: ['Python', 'FastAPI', 'Node.js', 'Express', 'REST APIs', 'Zod / Pydantic'],
       },
       {
         area: 'Datos & Nube',
-        desc: 'Almacenamiento relacional, persistencia local offline-first y servicios administrados.',
         items: ['PostgreSQL', 'Supabase', 'SQLite', 'Redis', 'Drizzle ORM', 'IndexedDB'],
       },
       {
         area: 'Flujo & Despliegue',
-        desc: 'Control de versiones, contenedores, pruebas automatizadas y publicación continua.',
         items: ['Git & GitHub', 'Docker', 'Vercel', 'Render', 'Linux', 'Vitest / Pytest'],
       },
     ],
     projectsIndex: '02',
     projectsTitle: 'Proyectos en producción',
-    projectsSubtitle: 'Aplicaciones y plataformas publicadas que puedes abrir y probar ahora mismo.',
     visitSiteLabel: 'Ir al sitio web',
+    viewCodeLabel: 'Ver código',
+    previewAltPrefix: 'Vista previa de',
     expIndex: '03',
     expTitle: 'Trayectoria y formación',
-    expSubtitle: 'Experiencia práctica en desarrollo de software y formación universitaria.',
     expColTitle: 'Experiencia',
     eduColTitle: 'Formación académica',
     experience: [
@@ -143,36 +139,31 @@ const copy = {
     ],
     stackIndex: '01',
     stackTitle: 'Core stack',
-    stackSubtitle: 'The technologies I reach for most when building and shipping projects.',
     stackGroups: [
       {
         area: 'Frontend & UI',
-        desc: 'Responsive interfaces, modern web apps, and installable offline-first PWAs.',
         items: ['TypeScript', 'React', 'Tailwind CSS', 'Astro', 'Vite', 'HTML / CSS', 'PWA'],
       },
       {
         area: 'Backend & Services',
-        desc: 'Application logic, web services, strict validation, and task automation.',
         items: ['Python', 'FastAPI', 'Node.js', 'Express', 'REST APIs', 'Zod / Pydantic'],
       },
       {
         area: 'Data & Cloud',
-        desc: 'Relational databases, offline-first client storage, and managed cloud backends.',
         items: ['PostgreSQL', 'Supabase', 'SQLite', 'Redis', 'Drizzle ORM', 'IndexedDB'],
       },
       {
         area: 'Workflow & Deploy',
-        desc: 'Version control, containers, automated testing, and continuous deployment.',
         items: ['Git & GitHub', 'Docker', 'Vercel', 'Render', 'Linux', 'Vitest / Pytest'],
       },
     ],
     projectsIndex: '02',
     projectsTitle: 'Live projects',
-    projectsSubtitle: 'Applications currently running in production that you can open and explore right away.',
     visitSiteLabel: 'Visit website',
+    viewCodeLabel: 'View code',
+    previewAltPrefix: 'Preview of',
     expIndex: '03',
     expTitle: 'Experience & education',
-    expSubtitle: 'Hands-on software development experience and university background.',
     expColTitle: 'Experience',
     eduColTitle: 'Education',
     experience: [
@@ -219,11 +210,12 @@ const proyectos = proyectosAll
 ---
 
 <!doctype html>
-<html lang={lang}>
+<html lang={lang} data-theme="formal" data-mode="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0f1115" />
     <script is:inline src="/theme-init.js"></script>
 
     <title>{copy.siteTitle}</title>
@@ -231,15 +223,13 @@ const proyectos = proyectosAll
     <meta name="description" content={copy.siteDescription} />
     <meta name="author" content="Brian Daniel Zetina Arias" />
     <meta name="robots" content="index, follow" />
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f4ef" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141413" />
     <link rel="canonical" href={canonicalURL} />
 
-    <!-- Typography: Plus Jakarta Sans & IBM Plex Mono -->
+    <!-- Typography: Newsreader (Formal Editorial Serif), Plus Jakarta Sans & IBM Plex Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
 
@@ -268,8 +258,10 @@ const proyectos = proyectosAll
       <!-- Landscape Opening: Personal Intro & Snapshot -->
       <section
         id="inicio"
-        class="pt-12 pb-16 lg:pt-16 lg:pb-20 border-b border-hairline scroll-mt-20"
+        class="hero-shell pt-12 pb-16 lg:pt-16 lg:pb-20 border-b border-hairline scroll-mt-20"
       >
+        <div class="hero-atmosphere" aria-hidden="true"></div>
+
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <!-- Left: Who I am -->
           <div class="lg:col-span-7 space-y-5">
@@ -350,28 +342,25 @@ const proyectos = proyectosAll
         </div>
       </section>
 
-      <!-- 01. Stack Tecnológico (Horizontal Landscape Grid) -->
+      <!-- 01. Stack habitual -->
       <section id="stack" class="py-16 lg:py-20 border-b border-hairline scroll-mt-20">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-          <div>
-            <span class="block font-mono text-xs text-accent mb-2">{copy.stackIndex}</span>
-            <h2 class="section-heading font-semibold text-ink">{copy.stackTitle}</h2>
-          </div>
-          <p class="text-sm sm:text-base text-muted max-w-[46ch]">
-            {copy.stackSubtitle}
-          </p>
+        <div class="mb-9">
+          <span class="block font-mono text-xs text-accent mb-2">{copy.stackIndex}</span>
+          <h2 class="section-heading font-semibold text-ink">{copy.stackTitle}</h2>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {copy.stackGroups.map((group) => (
-            <div class="surface-card rounded-xl p-5 sm:p-6 flex flex-col justify-between gap-5">
-              <div>
-                <h3 class="text-base font-semibold text-ink mb-2">{group.area}</h3>
-                <p class="text-sm text-body leading-relaxed">{group.desc}</p>
-              </div>
-              <ul class="flex flex-wrap gap-2 list-none p-0 m-0 pt-2 border-t border-hairline">
+            <div class="surface-card rounded-xl p-5 sm:p-6 flex flex-col gap-4">
+              <h3 class="font-mono text-xs uppercase tracking-wider text-muted pb-3 border-b border-hairline">
+                {group.area}
+              </h3>
+              <ul class="flex flex-wrap gap-2 list-none p-0 m-0">
                 {group.items.map((tech) => (
-                  <li class="stack-pill">{tech}</li>
+                  <li class="stack-pill">
+                    <TechIcon name={tech} />
+                    <span>{tech}</span>
+                  </li>
                 ))}
               </ul>
             </div>
@@ -379,53 +368,98 @@ const proyectos = proyectosAll
         </div>
       </section>
 
-      <!-- 02. Proyectos en Producción (Single Clean Section) -->
+      <!-- 02. Proyectos en producción -->
       <section id="proyectos" class="py-16 lg:py-20 border-b border-hairline scroll-mt-20">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-          <div>
-            <span class="block font-mono text-xs text-accent mb-2">{copy.projectsIndex}</span>
-            <h2 class="section-heading font-semibold text-ink">{copy.projectsTitle}</h2>
-          </div>
-          <p class="text-sm sm:text-base text-muted max-w-[46ch]">
-            {copy.projectsSubtitle}
-          </p>
+        <div class="mb-9">
+          <span class="block font-mono text-xs text-accent mb-2">{copy.projectsIndex}</span>
+          <h2 class="section-heading font-semibold text-ink">{copy.projectsTitle}</h2>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {proyectos.map((proyecto) => (
             <article
-              class="surface-card surface-card-interactive rounded-xl p-6 sm:p-7 flex flex-col justify-between gap-6"
+              class="surface-card surface-card-interactive group rounded-xl overflow-hidden flex flex-col h-full"
               aria-labelledby={`project-${proyecto.id}`}
             >
-              <div class="space-y-3">
-                <h3
-                  id={`project-${proyecto.id}`}
-                  class="text-xl font-semibold text-ink tracking-tight"
-                >
-                  {proyecto.data.title}
-                </h3>
-                <p class="text-sm sm:text-[0.9375rem] text-body leading-relaxed">
-                  {proyecto.data.description}
-                </p>
+              <!-- Minimalist Browser Window Mockup -->
+              <div class="browser-chrome px-3.5 py-2.5 flex items-center gap-3">
+                <div class="flex items-center gap-1.5 shrink-0" aria-hidden="true">
+                  <span class="browser-dot browser-dot-close"></span>
+                  <span class="browser-dot browser-dot-min"></span>
+                  <span class="browser-dot browser-dot-max"></span>
+                </div>
+                <span class="font-mono text-[11px] text-muted truncate">
+                  {proyecto.data.previewDomain ?? new URL(proyecto.data.liveUrl).host}
+                </span>
               </div>
 
-              <div class="space-y-5 pt-4 border-t border-hairline">
-                <ul class="flex flex-wrap gap-1.5 list-none p-0 m-0" aria-label="Stack">
+              <a
+                href={proyecto.data.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                tabindex="-1"
+                aria-hidden="true"
+                class="block aspect-video w-full overflow-hidden bg-subtle border-b border-hairline"
+              >
+                {proyecto.data.previewImage ? (
+                  <img
+                    src={proyecto.data.previewImage}
+                    alt={`${copy.previewAltPrefix} ${proyecto.data.title}`}
+                    width="1280"
+                    height="720"
+                    loading="lazy"
+                    decoding="async"
+                    class="project-preview-img w-full h-full object-cover object-top"
+                  />
+                ) : (
+                  <div class="w-full h-full flex items-center justify-center font-mono text-xs text-muted">
+                    {proyecto.data.title}
+                  </div>
+                )}
+              </a>
+
+              <!-- Card Content -->
+              <div class="flex flex-col flex-1 p-6">
+                <div class="space-y-2">
+                  <h3
+                    id={`project-${proyecto.id}`}
+                    class="text-lg font-semibold text-ink tracking-tight"
+                  >
+                    {proyecto.data.title}
+                  </h3>
+                  <p class="text-sm text-body leading-relaxed line-clamp-2">
+                    {proyecto.data.description}
+                  </p>
+                </div>
+
+                <ul class="flex flex-wrap gap-1.5 list-none p-0 mt-4 mb-5" aria-label="Stack">
                   {proyecto.data.techStack.map((tech) => (
                     <li class="stack-pill">{tech}</li>
                   ))}
                 </ul>
 
-                <div>
+                <div class="flex flex-wrap items-center gap-3 mt-auto pt-4 border-t border-hairline">
                   <a
                     href={proyecto.data.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="btn-primary inline-flex items-center justify-center gap-2 min-h-10 px-4 py-2 rounded-md font-medium text-sm w-full sm:w-auto"
+                    class="btn-primary inline-flex items-center justify-center gap-1.5 min-h-9 px-4 py-2 rounded-md font-medium text-xs sm:text-sm"
                   >
                     <span>{copy.visitSiteLabel}</span>
                     <span aria-hidden="true">↗</span>
                   </a>
+
+                  {proyecto.data.repoUrl && (
+                    <a
+                      href={proyecto.data.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="btn-secondary inline-flex items-center justify-center gap-1.5 min-h-9 px-3.5 py-2 rounded-md font-medium text-xs sm:text-sm"
+                    >
+                      <span>{copy.viewCodeLabel}</span>
+                      <span aria-hidden="true">↗</span>
+                    </a>
+                  )}
                 </div>
               </div>
             </article>
@@ -433,16 +467,11 @@ const proyectos = proyectosAll
         </div>
       </section>
 
-      <!-- 03. Trayectoria y Formación (2-Column Landscape Layout) -->
+      <!-- 03. Trayectoria y formación -->
       <section id="trayectoria" class="py-16 lg:py-20 border-b border-hairline scroll-mt-20">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-          <div>
-            <span class="block font-mono text-xs text-accent mb-2">{copy.expIndex}</span>
-            <h2 class="section-heading font-semibold text-ink">{copy.expTitle}</h2>
-          </div>
-          <p class="text-sm sm:text-base text-muted max-w-[46ch]">
-            {copy.expSubtitle}
-          </p>
+        <div class="mb-9">
+          <span class="block font-mono text-xs text-accent mb-2">{copy.expIndex}</span>
+          <h2 class="section-heading font-semibold text-ink">{copy.expTitle}</h2>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
@@ -490,7 +519,7 @@ const proyectos = proyectosAll
       <Contact lang={lang} />
     </main>
 
-    <!-- Normal Footer -->
+    <!-- Footer -->
     <footer class="border-t border-hairline py-8 mt-4">
       <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-muted">
         <p>© {new Date().getFullYear()} {copy.footerRights}</p>
