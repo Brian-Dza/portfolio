@@ -3,14 +3,14 @@ import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
-  markdown: {
-    shikiConfig: {
-      theme: 'github-dark',
-      wrap: true,
-    },
+  site: 'https://portafolio-brian-v01.vercel.app',
+  security: {
+    checkOrigin: true,
+  },
+  build: {
+    inlineStylesheets: 'never',
   },
   vite: {
-    plugins: [tailwindcss()]
-  }
+    plugins: [tailwindcss()],
+  },
 });
-

@@ -6,9 +6,9 @@ const { lang } = Astro.props;
 
 const t = {
   es: {
-    roleTag: 'backend',
+    brandSub: 'portfolio',
     about: 'Sobre mí',
-    skills: 'Stack',
+    stack: 'Stack',
     projects: 'Proyectos',
     experience: 'Trayectoria',
     contact: 'Contacto',
@@ -19,11 +19,11 @@ const t = {
     switchToLight: 'Cambiar a tema claro',
   },
   en: {
-    roleTag: 'backend',
+    brandSub: 'portfolio',
     about: 'About',
-    skills: 'Stack',
+    stack: 'Stack',
     projects: 'Projects',
-    experience: 'Experience',
+    experience: 'Background',
     contact: 'Contact',
     langHref: '/',
     langLabel: 'ES',
@@ -34,30 +34,33 @@ const t = {
 }[lang];
 ---
 
-<header class="sticky top-0 z-40 w-full bg-canvas/95 backdrop-blur-sm border-b border-hairline">
-  <div class="max-w-5xl mx-auto px-5 sm:px-8 min-h-14 py-2.5 flex items-center justify-between gap-4">
+<header class="sticky top-0 z-40 w-full bg-canvas/90 backdrop-blur-md border-b border-hairline">
+  <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 min-h-16 py-3 flex items-center justify-between gap-4">
     <a
-      href="#"
-      class="inline-flex items-baseline gap-2 text-ink hover:text-accent transition-colors"
+      href="#inicio"
+      class="inline-flex items-baseline gap-2.5 text-ink hover:text-accent transition-colors"
     >
-      <span class="font-semibold tracking-tight text-sm sm:text-base">Brian Zetina</span>
-      <span class="font-mono text-xs text-muted hidden sm:inline">/ {t.roleTag}</span>
+      <span class="font-semibold tracking-tight text-base">Brian Zetina</span>
+      <span class="font-mono text-xs text-muted hidden sm:inline">/ {t.brandSub}</span>
     </a>
 
     <div class="flex items-center gap-5 sm:gap-7">
-      <nav aria-label={lang === 'es' ? 'Navegación principal' : 'Primary navigation'} class="hidden md:flex items-center gap-6 text-sm text-body">
-        <a href="#sobre-mi" class="hover:text-ink underline-offset-4 hover:underline decoration-accent transition-colors">{t.about}</a>
-        <a href="#habilidades" class="hover:text-ink underline-offset-4 hover:underline decoration-accent transition-colors">{t.skills}</a>
+      <nav
+        aria-label={lang === 'es' ? 'Navegación principal' : 'Primary navigation'}
+        class="hidden md:flex items-center gap-7 text-sm font-medium text-body"
+      >
+        <a href="#inicio" class="hover:text-ink underline-offset-4 hover:underline decoration-accent transition-colors">{t.about}</a>
+        <a href="#stack" class="hover:text-ink underline-offset-4 hover:underline decoration-accent transition-colors">{t.stack}</a>
         <a href="#proyectos" class="hover:text-ink underline-offset-4 hover:underline decoration-accent transition-colors">{t.projects}</a>
-        <a href="#experiencia" class="hover:text-ink underline-offset-4 hover:underline decoration-accent transition-colors">{t.experience}</a>
+        <a href="#trayectoria" class="hover:text-ink underline-offset-4 hover:underline decoration-accent transition-colors">{t.experience}</a>
         <a href="#contacto" class="hover:text-ink underline-offset-4 hover:underline decoration-accent transition-colors">{t.contact}</a>
       </nav>
 
-      <div class="flex items-center gap-2 md:pl-5 md:border-s md:border-hairline">
+      <div class="flex items-center gap-2 md:pl-6 md:border-s md:border-hairline">
         <a
           href={t.langHref}
           aria-label={t.langAria}
-          class="inline-flex items-center justify-center min-h-8 px-2.5 py-1 rounded-md border border-control text-xs font-mono font-medium text-ink hover:bg-subtle transition-colors"
+          class="inline-flex items-center justify-center min-h-9 px-3 py-1 rounded-md border border-control text-xs font-mono font-medium text-ink hover:bg-subtle transition-colors"
         >
           {t.langLabel}
         </a>
@@ -65,7 +68,7 @@ const t = {
         <button
           id="theme-toggle"
           type="button"
-          class="inline-flex items-center justify-center min-h-8 min-w-8 p-1.5 rounded-md border border-control text-ink hover:bg-subtle transition-colors cursor-pointer"
+          class="inline-flex items-center justify-center min-h-9 min-w-9 p-2 rounded-md border border-control text-ink hover:bg-subtle transition-colors cursor-pointer"
         >
           <span class="theme-action-dark items-center justify-center">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">

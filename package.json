@@ -1,7 +1,7 @@
 {
-  "name": "portafolio-brian-v01",
+  "name": "portfolio",
   "type": "module",
-  "version": "0.0.1",
+  "version": "1.0.0",
   "engines": {
     "node": ">=22.12.0"
   },
@@ -12,14 +12,17 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@tailwindcss/vite": "^4.3.3",
-    "astro": "^7.2.7"
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.3"
   },
   "allowScripts": {
     "esbuild": true
   },
   "devDependencies": {
-    "@tailwindcss/typography": "^0.5.20",
-    "tailwindcss": "^4.3.3"
+    "tailwindcss": "^4.3.5"
+  },
+  "overrides": {
+    "css-what": "^8.1.0",
+    "domutils": "^4.1.2"
   }
 }
