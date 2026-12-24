@@ -1,4 +1,6 @@
 ---
+import { THEMES } from '../data/themes';
+
 interface Props {
   lang: 'es' | 'en';
 }
@@ -12,6 +14,8 @@ const t = {
     projects: 'Proyectos',
     experience: 'Trayectoria',
     contact: 'Contacto',
+    themeLabel: 'Cambiar tema visual',
+    themeMenuTitle: 'Tema visual',
     langHref: '/en',
     langLabel: 'EN',
     langAria: 'Read portfolio in English',
@@ -25,6 +29,8 @@ const t = {
     projects: 'Projects',
     experience: 'Background',
     contact: 'Contact',
+    themeLabel: 'Switch visual theme',
+    themeMenuTitle: 'Visual theme',
     langHref: '/',
     langLabel: 'ES',
     langAria: 'Leer portafolio en español',
@@ -34,7 +40,7 @@ const t = {
 }[lang];
 ---
 
-<header class="sticky top-0 z-40 w-full bg-canvas/90 backdrop-blur-md border-b border-hairline">
+<header class="site-header sticky top-0 z-40 w-full backdrop-blur-md border-b border-hairline">
   <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 min-h-16 py-3 flex items-center justify-between gap-4">
     <a
       href="#inicio"
@@ -44,7 +50,7 @@ const t = {
       <span class="font-mono text-xs text-muted hidden sm:inline">/ {t.brandSub}</span>
     </a>
 
-    <div class="flex items-center gap-5 sm:gap-7">
+    <div class="flex items-center gap-4 sm:gap-7">
       <nav
         aria-label={lang === 'es' ? 'Navegación principal' : 'Primary navigation'}
         class="hidden md:flex items-center gap-7 text-sm font-medium text-body"
@@ -57,6 +63,58 @@ const t = {
       </nav>
 
       <div class="flex items-center gap-2 md:pl-6 md:border-s md:border-hairline">
+        <!-- Theme Switcher Dropdown -->
+        <div class="relative">
+          <button
+            id="theme-switcher-btn"
+            type="button"
+            aria-label={t.themeLabel}
+            aria-haspopup="menu"
+            aria-expanded="false"
+            aria-controls="theme-switcher-menu"
+            class="inline-flex items-center justify-center gap-1.5 min-h-9 min-w-9 px-2 py-1.5 rounded-md border border-control text-ink hover:bg-subtle transition-colors cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M12 3a9 9 0 1 0 0 18h1.5a2.5 2.5 0 0 0 0-5H12a2 2 0 0 1-2-2 2 2 0 0 1 2-2h4.5A4.5 4.5 0 0 0 21 7.5 4.5 4.5 0 0 0 16.5 3H12z" />
+              <circle cx="7.5" cy="10.5" r="1" fill="currentColor" stroke="none" />
+              <circle cx="10.5" cy="7.5" r="1" fill="currentColor" stroke="none" />
+              <circle cx="15" cy="7.5" r="1" fill="currentColor" stroke="none" />
+            </svg>
+            <span class="w-1.5 h-1.5 rounded-full bg-accent shrink-0" aria-hidden="true"></span>
+          </button>
+
+          <div
+            id="theme-switcher-menu"
+            role="menu"
+            aria-label={t.themeMenuTitle}
+            class="theme-menu hidden absolute right-0 mt-2 w-56 rounded-lg p-1.5 z-50"
+          >
+            <p class="px-2.5 pt-1 pb-1.5 font-mono text-[11px] uppercase tracking-wider text-muted border-b border-hairline mb-1">
+              {t.themeMenuTitle}
+            </p>
+            {THEMES.map((theme) => (
+              <button
+                type="button"
+                role="menuitemradio"
+                aria-checked={theme.id === 'formal' ? 'true' : 'false'}
+                data-theme-option={theme.id}
+                class="theme-option w-full flex items-center justify-between gap-2.5 px-2.5 py-2 rounded-md text-left text-sm text-body hover:bg-subtle hover:text-ink transition-colors cursor-pointer"
+              >
+                <span class="flex items-center gap-2.5 min-w-0">
+                  <span class={`theme-swatch ${theme.swatchClass}`} aria-hidden="true"></span>
+                  <span class="truncate">
+                    <span class="block text-xs font-medium text-ink leading-tight">{theme.name}</span>
+                    <span class="block text-[11px] text-muted leading-tight mt-0.5">{theme.subtitle[lang]}</span>
+                  </span>
+                </span>
+                <svg class="theme-option-check w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.25" d="M5 13l4 4L19 7" />
+                </svg>
+              </button>
+            ))}
+          </div>
+        </div>
+
         <a
           href={t.langHref}
           aria-label={t.langAria}

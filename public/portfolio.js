@@ -1,4 +1,23 @@
 (() => {
+  const ALLOWED_THEMES = [
+    'formal',
+    'terracotta',
+    'deep-ocean',
+    'steel-sky',
+    'midnight-bloom',
+    'indigo-noren',
+  ];
+
+  const THEME_COLORS = {
+    formal: { dark: '#0f1115', light: '#f6f4ef' },
+    terracotta: { dark: '#111111', light: '#f7f4f0' },
+    'deep-ocean': { dark: '#06131a', light: '#eef6f9' },
+    'steel-sky': { dark: '#12151a', light: '#f2f5f8' },
+    'midnight-bloom': { dark: '#0f0a1a', light: '#f7f3fc' },
+    'indigo-noren': { dark: '#0d1522', light: '#f3f5f8' },
+  };
+
+  const root = document.documentElement;
   const toast = document.getElementById('toast');
   const toastMessage = document.getElementById('toast-message');
   const iconOk = document.getElementById('toast-icon-ok');
@@ -27,52 +46,136 @@
     }, 2800);
   }
 
-  // Theme toggle synchronized with <meta name="color-scheme">
+  // Sync browser theme-color meta tag
+  function syncThemeColorMeta() {
+    const theme = ALLOWED_THEMES.includes(root.dataset.theme || '')
+      ? root.dataset.theme
+      : 'formal';
+    const mode = root.dataset.mode === 'light' ? 'light' : 'dark';
+    const color = THEME_COLORS[theme]?.[mode] || '#0f1115';
+    const metaThemeColor = document.querySelector('meta[name="theme-color"]');
+    if (metaThemeColor) {
+      metaThemeColor.setAttribute('content', color);
+    }
+  }
+
+  // Light / Dark Mode Toggle
   const metaScheme = document.querySelector('meta[name="color-scheme"]');
   const themeToggle = document.getElementById('theme-toggle');
 
-  function applyStoredScheme(value) {
-    if (!metaScheme) return;
-    metaScheme.setAttribute(
-      'content',
-      value === 'light' || value === 'dark' ? value : 'light dark'
-    );
+  function applyColorMode(mode) {
+    const normalized = mode === 'light' ? 'light' : 'dark';
+    root.dataset.mode = normalized;
+    if (metaScheme) {
+      metaScheme.setAttribute('content', normalized);
+    }
+    syncThemeColorMeta();
   }
 
   themeToggle?.addEventListener('click', () => {
-    const systemScheme = window.matchMedia('(prefers-color-scheme: dark)').matches
-      ? 'dark'
-      : 'light';
-    let stored = null;
+    const current = root.dataset.mode === 'light' ? 'light' : 'dark';
+    const target = current === 'dark' ? 'light' : 'dark';
     try {
-      stored = localStorage.getItem('color-scheme');
+      localStorage.setItem('color-scheme', target);
     } catch {
       // Ignore restricted storage
     }
+    applyColorMode(target);
+  });
 
-    const currentRendered = stored === 'light' || stored === 'dark' ? stored : systemScheme;
-    const target = currentRendered === 'dark' ? 'light' : 'dark';
+  // Visual Theme Switcher Dropdown
+  const switcherBtn = document.getElementById('theme-switcher-btn');
+  const switcherMenu = document.getElementById('theme-switcher-menu');
+  const themeOptions = Array.from(document.querySelectorAll('[data-theme-option]'));
 
-    if (target !== systemScheme) {
+  function updateThemeOptionsUI(activeTheme) {
+    themeOptions.forEach((btn) => {
+      const id = btn.getAttribute('data-theme-option');
+      btn.setAttribute('aria-checked', id === activeTheme ? 'true' : 'false');
+    });
+  }
+
+  function applyVisualTheme(themeId, persist = true) {
+    const nextTheme = ALLOWED_THEMES.includes(themeId) ? themeId : 'formal';
+    root.dataset.theme = nextTheme;
+    updateThemeOptionsUI(nextTheme);
+    syncThemeColorMeta();
+    if (persist) {
       try {
-        localStorage.setItem('color-scheme', target);
+        localStorage.setItem('portfolio-theme', nextTheme);
       } catch {
         // Ignore restricted storage
       }
-      applyStoredScheme(target);
+    }
+  }
+
+  function setMenuOpen(open) {
+    if (!switcherBtn || !switcherMenu) return;
+    switcherBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) {
+      switcherMenu.classList.remove('hidden');
     } else {
-      try {
-        localStorage.removeItem('color-scheme');
-      } catch {
-        // Ignore restricted storage
-      }
-      applyStoredScheme(null);
+      switcherMenu.classList.add('hidden');
+    }
+  }
+
+  // Initialize active UI state from current data-theme
+  updateThemeOptionsUI(root.dataset.theme || 'formal');
+  syncThemeColorMeta();
+
+  switcherBtn?.addEventListener('click', (event) => {
+    event.stopPropagation();
+    const isOpen = switcherBtn.getAttribute('aria-expanded') === 'true';
+    setMenuOpen(!isOpen);
+  });
+
+  themeOptions.forEach((optionBtn) => {
+    optionBtn.addEventListener('click', () => {
+      const selected = optionBtn.getAttribute('data-theme-option') || 'formal';
+      applyVisualTheme(selected, true);
+      setMenuOpen(false);
+      switcherBtn?.focus();
+    });
+  });
+
+  document.addEventListener('click', (event) => {
+    if (!switcherMenu || switcherMenu.classList.contains('hidden')) return;
+    const target = event.target;
+    if (
+      target instanceof Node &&
+      !switcherMenu.contains(target) &&
+      !switcherBtn?.contains(target)
+    ) {
+      setMenuOpen(false);
     }
   });
 
+  document.addEventListener('keydown', (event) => {
+    if (!switcherMenu || switcherMenu.classList.contains('hidden')) return;
+    if (event.key === 'Escape') {
+      setMenuOpen(false);
+      switcherBtn?.focus();
+      return;
+    }
+
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      const focusedIndex = themeOptions.findIndex((el) => el === document.activeElement);
+      const direction = event.key === 'ArrowDown' ? 1 : -1;
+      const nextIndex =
+        focusedIndex === -1
+          ? 0
+          : (focusedIndex + direction + themeOptions.length) % themeOptions.length;
+      themeOptions[nextIndex]?.focus();
+    }
+  });
+
+  // Cross-tab persistence sync
   window.addEventListener('storage', (event) => {
     if (event.key === 'color-scheme') {
-      applyStoredScheme(event.newValue);
+      applyColorMode(event.newValue || 'dark');
+    } else if (event.key === 'portfolio-theme') {
+      applyVisualTheme(event.newValue || 'formal', false);
     }
   });
 
