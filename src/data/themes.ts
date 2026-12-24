@@ -1,7 +1,7 @@
 export type ThemeId =
+  | 'deep-ocean'
   | 'formal'
   | 'terracotta'
-  | 'deep-ocean'
   | 'steel-sky'
   | 'midnight-bloom'
   | 'indigo-noren';
@@ -16,9 +16,18 @@ export interface ThemeConfig {
   };
 }
 
-export const DEFAULT_THEME_ID: ThemeId = 'formal';
+export const DEFAULT_THEME_ID: ThemeId = 'deep-ocean';
 
 export const THEMES: readonly ThemeConfig[] = [
+  {
+    id: 'deep-ocean',
+    name: 'Deep Ocean',
+    swatchClass: 'swatch-deep-ocean',
+    subtitle: {
+      es: 'Abisal y cian',
+      en: 'Abyssal & cyan',
+    },
+  },
   {
     id: 'formal',
     name: 'Formal',
@@ -35,15 +44,6 @@ export const THEMES: readonly ThemeConfig[] = [
     subtitle: {
       es: 'Carbón y terracota',
       en: 'Charcoal & terracotta',
-    },
-  },
-  {
-    id: 'deep-ocean',
-    name: 'Deep Ocean',
-    swatchClass: 'swatch-deep-ocean',
-    subtitle: {
-      es: 'Abisal y cian',
-      en: 'Abyssal & cyan',
     },
   },
   {

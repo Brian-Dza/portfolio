@@ -2,10 +2,67 @@
 
 /* ==========================================================================
    Multi-Theme Design Token System (6 Themes × Dark Default / Light Mode)
-   Default Theme: Formal (Dark Editorial — #0f1115 / #161920 / #c5a880)
+   Default Theme: Deep Ocean (#06131a / #0a1d28 / #22d3ee)
    ========================================================================== */
 
 :root,
+:root[data-theme="deep-ocean"] {
+  color-scheme: dark;
+  --font-heading: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --bg-canvas: #06131a;
+  --bg-elevated: #0a1d28;
+  --bg-subtle: #102a38;
+  --text-primary: #e7f4f8;
+  --text-body: #b5ced8;
+  --text-muted: #7ea3b3;
+  --accent-fg: #22d3ee;
+  --accent-fg-hover: #67e8f9;
+  --status-fg: #34d399;
+  --danger-fg: #fb7185;
+  --border-hairline: rgba(56, 189, 248, 0.15);
+  --border-control: rgba(56, 189, 248, 0.3);
+  --scrollbar-track: #081821;
+  --scrollbar-thumb: #244b5e;
+  --selection-bg: rgba(34, 211, 238, 0.24);
+  --selection-text: #e7f4f8;
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 14px 32px -18px rgba(34, 211, 238, 0.12);
+  --card-shadow-hover: 0 6px 20px rgba(0, 0, 0, 0.4), 0 18px 38px -16px rgba(34, 211, 238, 0.2);
+  --card-backdrop: none;
+  --header-bg: rgba(6, 19, 26, 0.86);
+  --chrome-bg: #081822;
+  --dot-close: rgba(231, 244, 248, 0.24);
+  --dot-min: rgba(231, 244, 248, 0.17);
+  --dot-max: rgba(231, 244, 248, 0.12);
+}
+
+:root[data-theme="deep-ocean"][data-mode="light"] {
+  color-scheme: light;
+  --bg-canvas: #eef6f9;
+  --bg-elevated: #f9fdfe;
+  --bg-subtle: #e0eef4;
+  --text-primary: #0b222e;
+  --text-body: #2a4756;
+  --text-muted: #547586;
+  --accent-fg: #0891b2;
+  --accent-fg-hover: #0e7490;
+  --status-fg: #059669;
+  --danger-fg: #be123c;
+  --border-hairline: rgba(8, 145, 178, 0.16);
+  --border-control: rgba(8, 145, 178, 0.32);
+  --scrollbar-track: #e1eef3;
+  --scrollbar-thumb: #6f95a6;
+  --selection-bg: rgba(8, 145, 178, 0.18);
+  --selection-text: #0b222e;
+  --card-shadow: 0 1px 2px rgba(11, 34, 46, 0.04), 0 10px 24px -14px rgba(8, 145, 178, 0.1);
+  --card-shadow-hover: 0 4px 12px rgba(11, 34, 46, 0.06), 0 16px 32px -14px rgba(8, 145, 178, 0.16);
+  --header-bg: rgba(238, 246, 249, 0.9);
+  --chrome-bg: #e6f2f6;
+  --dot-close: rgba(11, 34, 46, 0.22);
+  --dot-min: rgba(11, 34, 46, 0.16);
+  --dot-max: rgba(11, 34, 46, 0.12);
+}
+
+/* 2. Formal (Dark Editorial) */
 :root[data-theme="formal"] {
   color-scheme: dark;
   --font-heading: "Newsreader", Georgia, "Times New Roman", serif;
@@ -62,7 +119,7 @@
   --dot-max: rgba(23, 24, 28, 0.12);
 }
 
-/* 2. Terracotta */
+/* 3. Terracotta */
 :root[data-theme="terracotta"] {
   color-scheme: dark;
   --font-heading: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
@@ -108,56 +165,6 @@
   --card-shadow-hover: 0 4px 12px rgba(26, 24, 22, 0.06), 0 16px 32px -14px rgba(26, 24, 22, 0.13);
   --header-bg: rgba(247, 244, 240, 0.9);
   --chrome-bg: #f1ece5;
-}
-
-/* 3. Deep Ocean */
-:root[data-theme="deep-ocean"] {
-  color-scheme: dark;
-  --font-heading: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --bg-canvas: #06131a;
-  --bg-elevated: #0a1d28;
-  --bg-subtle: #102a38;
-  --text-primary: #e7f4f8;
-  --text-body: #b5ced8;
-  --text-muted: #7ea3b3;
-  --accent-fg: #22d3ee;
-  --accent-fg-hover: #67e8f9;
-  --status-fg: #34d399;
-  --danger-fg: #fb7185;
-  --border-hairline: rgba(56, 189, 248, 0.15);
-  --border-control: rgba(56, 189, 248, 0.3);
-  --scrollbar-track: #081821;
-  --scrollbar-thumb: #244b5e;
-  --selection-bg: rgba(34, 211, 238, 0.24);
-  --selection-text: #e7f4f8;
-  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 14px 32px -18px rgba(34, 211, 238, 0.12);
-  --card-shadow-hover: 0 6px 20px rgba(0, 0, 0, 0.4), 0 18px 38px -16px rgba(34, 211, 238, 0.2);
-  --header-bg: rgba(6, 19, 26, 0.86);
-  --chrome-bg: #081822;
-}
-
-:root[data-theme="deep-ocean"][data-mode="light"] {
-  color-scheme: light;
-  --bg-canvas: #eef6f9;
-  --bg-elevated: #f9fdfe;
-  --bg-subtle: #e0eef4;
-  --text-primary: #0b222e;
-  --text-body: #2a4756;
-  --text-muted: #547586;
-  --accent-fg: #0891b2;
-  --accent-fg-hover: #0e7490;
-  --status-fg: #059669;
-  --danger-fg: #be123c;
-  --border-hairline: rgba(8, 145, 178, 0.16);
-  --border-control: rgba(8, 145, 178, 0.32);
-  --scrollbar-track: #e1eef3;
-  --scrollbar-thumb: #6f95a6;
-  --selection-bg: rgba(8, 145, 178, 0.18);
-  --selection-text: #0b222e;
-  --card-shadow: 0 1px 2px rgba(11, 34, 46, 0.04), 0 10px 24px -14px rgba(8, 145, 178, 0.1);
-  --card-shadow-hover: 0 4px 12px rgba(11, 34, 46, 0.06), 0 16px 32px -14px rgba(8, 145, 178, 0.16);
-  --header-bg: rgba(238, 246, 249, 0.9);
-  --chrome-bg: #e6f2f6;
 }
 
 /* 4. Steel Sky */
@@ -394,11 +401,13 @@
 
 .hero-atmosphere {
   position: absolute;
-  inset: -1.5rem -2rem 0;
+  inset: -1rem 0 0;
   pointer-events: none;
   z-index: -1;
   opacity: 0;
   transition: opacity 250ms ease;
+  mask-image: radial-gradient(ellipse 92% 90% at 50% 45%, #000 45%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 92% 90% at 50% 45%, #000 45%, transparent 100%);
 }
 
 /* Deep Ocean: subtle radial cyan glow in Hero */

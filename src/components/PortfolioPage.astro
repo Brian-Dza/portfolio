@@ -11,6 +11,21 @@ interface Props {
 
 const { lang } = Astro.props;
 
+const BIRTH_DATE = '2003-04-07';
+
+function getAgeFromIso(isoDate: string): number {
+  const [y, m, d] = isoDate.split('-').map(Number);
+  const now = new Date();
+  let age = now.getFullYear() - y;
+  const monthDiff = now.getMonth() + 1 - m;
+  if (monthDiff < 0 || (monthDiff === 0 && now.getDate() < d)) {
+    age -= 1;
+  }
+  return age;
+}
+
+const currentAge = getAgeFromIso(BIRTH_DATE);
+
 const copy = {
   es: {
     siteTitle: 'Brian Zetina — Portfolio',
@@ -18,6 +33,8 @@ const copy = {
       'Portfolio de Brian Daniel Zetina Arias, Ingeniero en Desarrollo y Gestión de Software. Aplicaciones web, herramientas digitales y proyectos en producción.',
     ogLocale: 'es_MX',
     location: 'Playa del Carmen, Quintana Roo · México',
+    ageLabel: 'Edad',
+    ageSuffix: 'años',
     roleTitle: 'Ingeniero en Desarrollo y Gestión de Software',
     introP1:
       'Soy egresado de la Universidad Tecnológica de la Riviera Maya (UTRM). Me dedico a diseñar y construir aplicaciones web y herramientas digitales completas: desde la experiencia con la que interactúan las personas hasta la lógica y los datos que hacen que todo funcione.',
@@ -111,6 +128,8 @@ const copy = {
       'Portfolio of Brian Daniel Zetina Arias, Software Development & Management Engineer. Web applications, practical tools, and live production projects.',
     ogLocale: 'en_US',
     location: 'Playa del Carmen, Quintana Roo · Mexico',
+    ageLabel: 'Age',
+    ageSuffix: 'years old',
     roleTitle: 'Software Development & Management Engineer',
     introP1:
       'I am a graduate of Universidad Tecnológica de la Riviera Maya (UTRM). I design and build complete web applications and digital tools—from the interfaces people use every day to the application logic and data behind them.',
@@ -210,12 +229,12 @@ const proyectos = proyectosAll
 ---
 
 <!doctype html>
-<html lang={lang} data-theme="formal" data-mode="dark">
+<html lang={lang} data-theme="deep-ocean" data-mode="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#0f1115" />
+    <meta name="theme-color" content="#06131a" />
     <script is:inline src="/theme-init.js"></script>
 
     <title>{copy.siteTitle}</title>
@@ -258,18 +277,18 @@ const proyectos = proyectosAll
       <!-- Landscape Opening: Personal Intro & Snapshot -->
       <section
         id="inicio"
-        class="hero-shell pt-12 pb-16 lg:pt-16 lg:pb-20 border-b border-hairline scroll-mt-20"
+        class="hero-shell pt-8 pb-10 lg:pt-10 lg:pb-12 border-b border-hairline scroll-mt-20"
       >
         <div class="hero-atmosphere" aria-hidden="true"></div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <!-- Left: Who I am -->
-          <div class="lg:col-span-7 space-y-5">
+          <div class="lg:col-span-7 space-y-4">
             <p class="font-mono text-xs tracking-wide uppercase text-muted">
               {copy.location}
             </p>
 
-            <div class="space-y-2.5">
+            <div class="space-y-2">
               <h1 class="display-heading font-bold text-ink">
                 Brian Daniel Zetina Arias
               </h1>
@@ -278,15 +297,15 @@ const proyectos = proyectosAll
               </p>
             </div>
 
-            <div class="space-y-3.5 text-body text-base sm:text-[1.0625rem] leading-relaxed max-w-[60ch] pt-1">
+            <div class="space-y-3 text-body text-base sm:text-[1.0625rem] leading-relaxed max-w-[60ch] pt-0.5">
               <p>{copy.introP1}</p>
               <p>{copy.introP2}</p>
             </div>
 
-            <div class="flex flex-wrap items-center gap-3 sm:gap-4 pt-3">
+            <div class="flex flex-wrap items-center gap-3 sm:gap-4 pt-2">
               <a
                 href="#proyectos"
-                class="btn-primary inline-flex items-center justify-center gap-2 min-h-11 px-5 py-2.5 rounded-md font-medium text-sm"
+                class="btn-primary inline-flex items-center justify-center gap-2 min-h-10 px-5 py-2 rounded-md font-medium text-sm"
               >
                 <span>{copy.ctaProjects}</span>
                 <span aria-hidden="true">↓</span>
@@ -297,7 +316,7 @@ const proyectos = proyectosAll
                 download="CV-Brian-Zetina.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="btn-secondary inline-flex items-center justify-center gap-2 min-h-11 px-4 py-2.5 rounded-md font-medium text-sm"
+                class="btn-secondary inline-flex items-center justify-center gap-2 min-h-10 px-4 py-2 rounded-md font-medium text-sm"
               >
                 <span>{copy.ctaCv}</span>
               </a>
@@ -325,17 +344,23 @@ const proyectos = proyectosAll
 
           <!-- Right: Landscape Snapshot Card -->
           <aside class="lg:col-span-5">
-            <div class="surface-card rounded-xl p-6 sm:p-7">
-              <p class="font-mono text-xs uppercase tracking-wider text-accent mb-5">
+            <div class="surface-card rounded-xl p-5 sm:p-6">
+              <p class="font-mono text-xs uppercase tracking-wider text-accent mb-4">
                 {copy.cardHeading}
               </p>
               <dl class="divide-y divide-hairline">
                 {copy.cardItems.map((item) => (
-                  <div class="py-3.5 first:pt-0 last:pb-0">
+                  <div class="py-3 first:pt-0">
                     <dt class="font-mono text-xs text-muted mb-1">{item.label}</dt>
                     <dd class="text-sm text-ink leading-relaxed font-medium">{item.value}</dd>
                   </div>
                 ))}
+                <div class="pt-3">
+                  <dt class="font-mono text-xs text-muted mb-1">{copy.ageLabel}</dt>
+                  <dd class="text-sm text-ink leading-relaxed font-medium">
+                    <span data-birth-date={BIRTH_DATE}>{currentAge}</span> {copy.ageSuffix}
+                  </dd>
+                </div>
               </dl>
             </div>
           </aside>
@@ -343,16 +368,16 @@ const proyectos = proyectosAll
       </section>
 
       <!-- 01. Stack habitual -->
-      <section id="stack" class="py-16 lg:py-20 border-b border-hairline scroll-mt-20">
-        <div class="mb-9">
-          <span class="block font-mono text-xs text-accent mb-2">{copy.stackIndex}</span>
+      <section id="stack" class="py-10 lg:py-12 border-b border-hairline scroll-mt-20">
+        <div class="mb-6">
+          <span class="block font-mono text-xs text-accent mb-1.5">{copy.stackIndex}</span>
           <h2 class="section-heading font-semibold text-ink">{copy.stackTitle}</h2>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {copy.stackGroups.map((group) => (
-            <div class="surface-card rounded-xl p-5 sm:p-6 flex flex-col gap-4">
-              <h3 class="font-mono text-xs uppercase tracking-wider text-muted pb-3 border-b border-hairline">
+            <div class="surface-card rounded-xl p-5 flex flex-col gap-3.5">
+              <h3 class="font-mono text-xs uppercase tracking-wider text-muted pb-2.5 border-b border-hairline">
                 {group.area}
               </h3>
               <ul class="flex flex-wrap gap-2 list-none p-0 m-0">
@@ -369,13 +394,19 @@ const proyectos = proyectosAll
       </section>
 
       <!-- 02. Proyectos en producción -->
-      <section id="proyectos" class="py-16 lg:py-20 border-b border-hairline scroll-mt-20">
-        <div class="mb-9">
-          <span class="block font-mono text-xs text-accent mb-2">{copy.projectsIndex}</span>
+      <section id="proyectos" class="py-10 lg:py-12 border-b border-hairline scroll-mt-20">
+        <div class="mb-6">
+          <span class="block font-mono text-xs text-accent mb-1.5">{copy.projectsIndex}</span>
           <h2 class="section-heading font-semibold text-ink">{copy.projectsTitle}</h2>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div
+          class={
+            proyectos.length === 4
+              ? 'grid grid-cols-1 md:grid-cols-2 gap-6'
+              : 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6'
+          }
+        >
           {proyectos.map((proyecto) => (
             <article
               class="surface-card surface-card-interactive group rounded-xl overflow-hidden flex flex-col h-full"
@@ -419,8 +450,8 @@ const proyectos = proyectosAll
               </a>
 
               <!-- Card Content -->
-              <div class="flex flex-col flex-1 p-6">
-                <div class="space-y-2">
+              <div class="flex flex-col flex-1 p-5 sm:p-6">
+                <div class="space-y-1.5">
                   <h3
                     id={`project-${proyecto.id}`}
                     class="text-lg font-semibold text-ink tracking-tight"
@@ -468,27 +499,27 @@ const proyectos = proyectosAll
       </section>
 
       <!-- 03. Trayectoria y formación -->
-      <section id="trayectoria" class="py-16 lg:py-20 border-b border-hairline scroll-mt-20">
-        <div class="mb-9">
-          <span class="block font-mono text-xs text-accent mb-2">{copy.expIndex}</span>
+      <section id="trayectoria" class="py-10 lg:py-12 border-b border-hairline scroll-mt-20">
+        <div class="mb-6">
+          <span class="block font-mono text-xs text-accent mb-1.5">{copy.expIndex}</span>
           <h2 class="section-heading font-semibold text-ink">{copy.expTitle}</h2>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
           <!-- Experience Column -->
           <div>
-            <h3 class="font-mono text-xs uppercase tracking-wider text-muted pb-3 border-b border-hairline">
+            <h3 class="font-mono text-xs uppercase tracking-wider text-muted pb-2.5 border-b border-hairline">
               {copy.expColTitle}
             </h3>
             <div class="divide-y divide-hairline">
               {copy.experience.map((entry) => (
-                <div class="py-5 space-y-1.5">
+                <div class="py-4 space-y-1">
                   <div class="flex items-baseline justify-between gap-4">
                     <h4 class="text-base font-semibold text-ink">{entry.role}</h4>
                     <span class="font-mono text-xs text-muted shrink-0">{entry.period}</span>
                   </div>
                   <p class="text-sm font-medium text-accent">{entry.org}</p>
-                  <p class="text-sm text-body leading-relaxed pt-1">{entry.desc}</p>
+                  <p class="text-sm text-body leading-relaxed pt-0.5">{entry.desc}</p>
                 </div>
               ))}
             </div>
@@ -496,18 +527,18 @@ const proyectos = proyectosAll
 
           <!-- Education Column -->
           <div>
-            <h3 class="font-mono text-xs uppercase tracking-wider text-muted pb-3 border-b border-hairline">
+            <h3 class="font-mono text-xs uppercase tracking-wider text-muted pb-2.5 border-b border-hairline">
               {copy.eduColTitle}
             </h3>
             <div class="divide-y divide-hairline">
               {copy.education.map((entry) => (
-                <div class="py-5 space-y-1.5">
+                <div class="py-4 space-y-1">
                   <div class="flex items-baseline justify-between gap-4">
                     <h4 class="text-base font-semibold text-ink">{entry.role}</h4>
                     <span class="font-mono text-xs text-muted shrink-0">{entry.period}</span>
                   </div>
                   <p class="text-sm font-medium text-accent">{entry.org}</p>
-                  <p class="text-sm text-body leading-relaxed pt-1">{entry.desc}</p>
+                  <p class="text-sm text-body leading-relaxed pt-0.5">{entry.desc}</p>
                 </div>
               ))}
             </div>
@@ -520,7 +551,7 @@ const proyectos = proyectosAll
     </main>
 
     <!-- Footer -->
-    <footer class="border-t border-hairline py-8 mt-4">
+    <footer class="border-t border-hairline py-6 mt-2">
       <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-muted">
         <p>© {new Date().getFullYear()} {copy.footerRights}</p>
         <div class="flex flex-wrap items-center gap-5 font-medium">
